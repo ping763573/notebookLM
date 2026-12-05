@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="charter">
+<title>2026年12月第1週全球市場衝擊型財經新聞深入研究與跨資產決策儀表板</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Charter style tokens */
+  --background: #f7f4ec;
+  --surface-container-low: #fffdf8;
+  --surface-container: #ece5d4;
+  --surface-container-high: #e3dac4;
+
+  --on-surface: #1c1f26;
+  --on-surface-variant: #4f5360;
+
+  --outline: #b08d57;
+  --outline-variant: #d9cfb8;
+
+  --primary: #14213d;
+  --on-primary: #f7f4ec;
+  --primary-container: #e3e6ee;
+  --on-primary-container: #14213d;
+  --secondary: #2d5a4a;
+  --tertiary: #8a6a35;
+  --error: #9b2c2c;
+  --on-error: #f7f4ec;
+
+  --data-1: #14213d;
+  --data-2: #8a6a35;
+  --data-3: #2d5a4a;
+  --data-4: #5b7aa0;
+  --data-context: #c2bba9;
+
+  --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+  --font-figure: 'Libre Caslon Text', 'Noto Serif TC', serif;
+  --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+  --font-label: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  --brass-rule: 2px solid var(--outline);
+  --brass-thick: 3px solid var(--outline);
+  --hairline: 1px solid var(--outline-variant);
+  --leaf-underline: 0 1px 0 var(--outline-variant);
+
+  /* 3. Shared design foundation tokens */
+  --positive: #2d5a4a;
+  --warning: #8a6a35;
+  --focus: #14213d;
+
+  /* Surface tints derived from tokens */
+  --error-tint: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+  --positive-tint: color-mix(in srgb, var(--secondary) 9%, var(--surface-container-low));
+  --warning-tint: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+  --navy-brass-text: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+  --navy-muted-text: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+
+  /* Dashboard type scale */
+  --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Navy Title Band (Charter #1 treatment - compact dashboard strip) */
+.title-band {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-bottom: var(--brass-thick);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+.title-band-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.title-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--navy-brass-text);
+  letter-spacing: 0.06em;
+  margin: 0 0 var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.title-band h1 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-primary);
+}
+.title-band .lede {
+  color: var(--navy-muted-text);
+  max-width: 78ch;
+  margin: 0 0 var(--space-md);
+  font-size: var(--body-size);
+}
+.title-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--navy-muted-text);
+}
+.title-meta-row strong {
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+/* Control & Navigation Bar */
+.slicer-bar {
+  background: var(--surface-container-low);
+  border-bottom: var(--hairline);
+  padding: var(--space-md) var(--space-lg);
+}
+.slicer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.slicer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.slicer-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.slicer-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-right: var(--space-xs);
+}
+.btn-filter {
+  background: transparent;
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn-filter:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn-filter[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  border-top: var(--hairline);
+  padding-top: var(--space-sm);
+}
+.nav-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: var(--space-xs) 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover, .nav-link.active {
+  border-bottom-color: var(--outline);
+}
+
+/* Main Grid Container */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Section Header (Charter #5 treatment) */
+.section-head {
+  border-top: var(--brass-rule);
+  padding-top: var(--space-md);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.section-head-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+.section-head-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 600;
+}
+.section-sub {
+  margin: calc(var(--space-sm) * -1) 0 var(--space-lg);
+  color: var(--on-surface-variant);
+  max-width: 72ch;
+}
+
+/* KPI Scorecards Grid (8 strategic KPIs) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.figure-card.dimmed {
+  opacity: 0.42;
+}
+.figure-card.highlighted {
+  background: var(--surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--primary), var(--leaf-underline);
+}
+.figure-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.status-stamp {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: 2px var(--space-xs);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  white-space: nowrap;
+}
+.status-red {
+  color: var(--error);
+  background: var(--error-tint);
+  border-color: color-mix(in srgb, var(--error) 35%, transparent);
+}
+.status-amber {
+  color: var(--tertiary);
+  background: var(--warning-tint);
+  border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+}
+.status-green {
+  color: var(--secondary);
+  background: var(--positive-tint);
+  border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+}
+.figure-value {
+  font-family: var(--font-figure);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+}
+.figure-delta {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.figure-delta.neg { color: var(--error); }
+.figure-delta.pos { color: var(--secondary); }
+.figure-source {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-top: var(--hairline);
+  padding-top: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+/* Asymmetric 2-Column Analytical Layouts */
+.two-col-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.two-col-equal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.panel-leaf {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.panel-cream {
+  background: var(--surface-container);
+  border-top: var(--brass-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.panel-title {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+.panel-subtitle {
+  margin: 0 0 var(--space-md);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  height: 290px;
+}
+.chart-wrap-tall {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  height: 340px;
+}
+
+/* Analytical callout / bullet list */
+.fact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.fact-item {
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+.fact-item:last-child { border-bottom: none; padding-bottom: 0; }
+.fact-key {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.fact-val {
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  text-align: right;
+}
+
+/* Tables (Charter natural habitat) */
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.input-control, .select-control {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+.select-control {
+  padding-right: var(--space-xl);
+}
+.input-control:focus, .select-control:focus {
+  border-color: var(--primary);
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-top: var(--brass-rule);
+  background: var(--surface-container-low);
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+table.data-table thead th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline);
+  white-space: nowrap;
+}
+table.data-table thead th.num,
+table.data-table tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table.data-table thead th button.sort-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+table.data-table thead th button.sort-btn:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+table.data-table tbody td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+table.data-table tbody tr:hover {
+  background: var(--surface-container);
+}
+.val-neg { color: var(--error); font-weight: 600; }
+.val-pos { color: var(--secondary); font-weight: 600; }
+.val-warn { color: var(--tertiary); font-weight: 600; }
+
+/* Short-Seller 5 Pillars */
+.short-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.short-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.short-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+}
+.short-idx {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+}
+.short-title {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+.short-evidence {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  color: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.short-thesis {
+  margin-top: auto;
+  background: var(--surface-container);
+  border-left: 3px solid var(--error);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+}
+.short-thesis strong {
+  color: var(--error);
+}
+
+/* Iron Rule Banner */
+.iron-rule-box {
+  background: var(--surface-container);
+  border-left: 4px solid var(--primary);
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.iron-rule-box h4 {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--primary);
+}
+.iron-rule-box p { margin: 0; max-width: 82ch; }
+
+/* Physical Moat Timeline / Milestones */
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.milestone-item {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--leaf-underline);
+}
+.milestone-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+.milestone-item h4 {
+  margin: var(--space-xs) 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+}
+.milestone-item p {
+  margin: 0;
+  font-size: 0.925rem;
+  color: var(--on-surface-variant);
+}
+
+/* Master Strategy Controls & Calculator */
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-secondary:hover { background: var(--primary-container); }
+.btn-secondary[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.horizon-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: var(--space-md);
+  align-items: end;
+}
+input[type="range"].charter-slider {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 44px;
+  cursor: pointer;
+}
+.alloc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.alloc-row {
+  background: var(--background);
+  border: var(--hairline);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.alloc-row-name {
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.alloc-row-desc {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+.alloc-row-amt {
+  text-align: right;
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.alloc-row-pct {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+/* Master Wisdom Cards */
+.masters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.master-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-md);
+}
+.master-name {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 0 var(--space-xs);
+}
+.master-role {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+}
+.master-quote {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Stress Simulator */
+.scenario-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.scenario-btn {
+  text-align: left;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-top: var(--brass-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.scenario-btn:hover { background: var(--surface-container); }
+.scenario-btn[aria-pressed="true"] {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.scenario-btn-code {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+}
+.scenario-btn-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+.scenario-output {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-lg);
+}
+
+/* Checklist */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--hairline);
+}
+.checklist-item:last-child { border-bottom: none; }
+.checklist-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.checklist-item label {
+  cursor: pointer;
+  font-size: 0.925rem;
+}
+.checklist-item.done label {
+  color: var(--on-surface-variant);
+  text-decoration: line-through;
+}
+
+/* Container queries for responsive card internals */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 500px) {
+  .slider-row { grid-template-columns: 1fr; }
+}
+
+/* Footer */
+.report-footer {
+  max-width: 1240px;
+  margin: var(--space-xl) auto 0;
+  padding: var(--space-lg);
+  border-top: var(--brass-rule);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 900px) {
+  .two-col-asymmetric, .two-col-equal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .title-band { padding: var(--space-lg) var(--space-md); }
+  .slicer-bar { padding: var(--space-md); }
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .panel-leaf, .panel-cream, .short-card { padding: var(--space-md); }
+  .slider-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="title-band">
+  <div class="title-band-inner">
+    <p class="title-kicker">
+      <span>INSTITUTIONAL STRATEGY &amp; SHORT-SELLER RISK DOSSIER</span>
+      <span>|</span>
+      <span>研究區間：2026/11/28 – 2026/12/05</span>
+    </p>
+    <h1>2026年12月第1週全球市場衝擊型財經新聞深入研究</h1>
+    <p class="lede">AI 會計治理與算力信用裂痕 × 美國 10 年期公債 5% 利率定價 × 巴菲特 96 歲辭世與跨週期大師配置藍圖</p>
+    <div class="title-meta-row">
+      <span>基準收盤日：<strong>2026 年 12 月 4 日–5 日</strong></span>
+      <span>核心主軸：<strong>非農意外負成長 (-6,000 人) 與聯準會 12/9 升息兩難</strong></span>
+      <span>市場訊號：<strong>信用違約交換領先股市發出警戒</strong></span>
+    </div>
+  </div>
+</header>
+
+<section class="slicer-bar" aria-label="全域視角切片器與章節導覽">
+  <div class="slicer-inner">
+    <div class="slicer-row">
+      <div class="slicer-group" role="group" aria-label="跨資產研究視角篩選">
+        <span class="slicer-label">全域視角濾網：</span>
+        <button type="button" class="btn-filter" data-perspective="all" aria-pressed="true" onclick="setPerspective('all')">全部資產視角</button>
+        <button type="button" class="btn-filter" data-perspective="macro" aria-pressed="false" onclick="setPerspective('macro')">總經就業與美債 5%</button>
+        <button type="button" class="btn-filter" data-perspective="ai_credit" aria-pressed="false" onclick="setPerspective('ai_credit')">AI 治理與算力債信</button>
+        <button type="button" class="btn-filter" data-perspective="crypto_pqc" aria-pressed="false" onclick="setPerspective('crypto_pqc')">後量子資安與加密清算</button>
+        <button type="button" class="btn-filter" data-perspective="taiwan_semi" aria-pressed="false" onclick="setPerspective('taiwan_semi')">台股籌碼與實體半導體</button>
+      </div>
+      <div class="slicer-group">
+        <span class="slicer-label" id="active-perspective-status">目前檢視：全市場跨資產總覽</span>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="研究章節快速跳轉">
+      <a class="nav-link" href="#sec-overview">01 決策層總覽儀表板</a>
+      <a class="nav-link" href="#sec-shortseller">02 放空避險基金五大利空鑑識</a>
+      <a class="nav-link" href="#sec-semiconductor">03 實體半導體產值與護城河</a>
+      <a class="nav-link" href="#sec-masters">04 投資大師短中長期策略與模擬器</a>
+      <a class="nav-link" href="#sec-audit">05 資料鑑識審計追蹤表 (Audit Trail)</a>
+    </nav>
+  </div>
+</section>
+
+<main class="page-grid">
+
+  <!-- SECTION 1: EXECUTIVE OVERVIEW DASHBOARD -->
+  <section id="sec-overview" aria-labelledby="h-overview">
+    <div class="section-head">
+      <h2 class="section-head-title" id="h-overview">01｜決策層總覽儀表板（Executive Overview）</h2>
+      <span class="section-head-tag">基準：2026/12/04–12/05 收盤數據</span>
+    </div>
+    <p class="section-sub">本週全球市場呈現極端「先揚後抑」震盪：台股週四站上 42,043 點後週五暴跌 1,079.63 點，美股週五吐光全週漲幅，比特幣週末一度跌穿 4.2 萬美元。上方切片器可即時高亮對應研究板塊之核心指標與數據矩陣。</p>
+
+    <!-- 8 KPI Scorecards -->
+    <div class="kpi-grid" id="kpi-grid">
+      <article class="figure-card" data-category="macro">
+        <div class="figure-top">
+          <span class="figure-label">美國 11 月新增非農就業</span>
+          <span class="status-stamp status-red">嚴重緊縮紅燈</span>
+        </div>
+        <div class="figure-value">-6,000 人</div>
+        <div class="figure-delta neg">遜於預期 +90,000 人（落差 -96,000 人）；9–10 月下修 7.8 萬人</div>
+        <div class="figure-source">來源：BLS（12/4）、研究報告；失業率 4.0%、ISM 服務業就業 48.9</div>
+      </article>
+
+      <article class="figure-card" data-category="macro">
+        <div class="figure-top">
+          <span class="figure-label">美國 10 年期公債殖利率</span>
+          <span class="status-stamp status-red">資本成本重壓</span>
+        </div>
+        <div class="figure-value">5.02%</div>
+        <div class="figure-delta neg">週中最高觸及 5.08%，連 4 日站穩 5% 上方（2s10s 利差 +22 bps）</div>
+        <div class="figure-source">來源：Trading Economics、Landaas；2 年期殖利率 4.80%</div>
+      </article>
+
+      <article class="figure-card" data-category="macro">
+        <div class="figure-top">
+          <span class="figure-label">FOMC 12/9 升息 1 碼機率</span>
+          <span class="status-stamp status-amber">政策兩難黃燈</span>
+        </div>
+        <div class="figure-value">約 88%</div>
+        <div class="figure-delta">自週初 94% 下滑約 6 個百分點；2027 年升息預期降約 8 bps</div>
+        <div class="figure-source">來源：聯邦基金期貨市場定價、Trading Economics</div>
+      </article>
+
+      <article class="figure-card" data-category="macro ai_credit">
+        <div class="figure-top">
+          <span class="figure-label">標普 500 指數 (S&amp;P 500)</span>
+          <span class="status-stamp status-amber">高檔估值承壓</span>
+        </div>
+        <div class="figure-value">7,297.07</div>
+        <div class="figure-delta neg">12/4 單日 -1.47% / -1.50% (-108.91 點)，全週微跌 0.42 點</div>
+        <div class="figure-source">來源：AP News、鉅亨網；瑞銀下修 2027 目標本益比至 18.5 倍</div>
+      </article>
+
+      <article class="figure-card" data-category="ai_credit">
+        <div class="figure-top">
+          <span class="figure-label">甲骨文 5 年期 CDS 利差</span>
+          <span class="status-stamp status-red">信用危機紅燈</span>
+        </div>
+        <div class="figure-value">384.87 bps</div>
+        <div class="figure-delta neg">創歷史新高；2036 年到期美元債殖利率飆上 8.91%（BBB- 評等）</div>
+        <div class="figure-source">來源：鉅亨網債市、Tradeweb；12/4 股價單日重挫 -9.44% 至 $97.52</div>
+      </article>
+
+      <article class="figure-card" data-category="ai_credit">
+        <div class="figure-top">
+          <span class="figure-label">輝達 (NVDA) 週五收盤</span>
+          <span class="status-stamp status-red">治理內控紅燈</span>
+        </div>
+        <div class="figure-value">$138.81</div>
+        <div class="figure-delta neg">12/4 重挫 -7.81%，單日蒸發 2,810 億美元市值</div>
+        <div class="figure-source">來源：BigGo 財經、Toledo Blade；近 20 年首延 10-Q、PwC 報告失效</div>
+      </article>
+
+      <article class="figure-card" data-category="taiwan_semi">
+        <div class="figure-top">
+          <span class="figure-label">外資台指期未平倉淨部位</span>
+          <span class="status-stamp status-red">天量避險空單</span>
+        </div>
+        <div class="figure-value">-103,586 口</div>
+        <div class="figure-delta neg">逆價差 273.46 點；成本 40,012 點、期貨帳面浮虧 140.4 億元</div>
+        <div class="figure-source">來源：CMoney、時報資訊；12/4 現貨大賣 412.18 億元</div>
+      </article>
+
+      <article class="figure-card" data-category="macro crypto_pqc">
+        <div class="figure-top">
+          <span class="figure-label">短期大師建議現金與美債</span>
+          <span class="status-stamp status-green">防禦為王綠燈</span>
+        </div>
+        <div class="figure-value">35.0%</div>
+        <div class="figure-delta pos">鎖定短天期美債 4.8%–5.0% 無風險息收；波克夏現金逾 3,500 億美元</div>
+        <div class="figure-source">來源：德魯肯米勒＋卡拉曼短期策略、波克夏官方新聞稿（巴菲特 96 歲辭世）</div>
+      </article>
+    </div>
+
+    <!-- 4 Analytical Visual Modules -->
+    <div class="two-col-equal" style="margin-bottom: var(--space-lg);">
+      <!-- Module A -->
+      <div class="panel-leaf" data-panel-cat="macro">
+        <h3 class="panel-title">模組 A｜總經就業崩跌與 5% 利率定價失衡</h3>
+        <p class="panel-subtitle">11 月非農新增預期 +90,000 人與實際 -6,000 人之 9.6 萬人缺口，疊加 9–10 月下修 7.8 萬人與 5.02% 美債壓力。</p>
+        <div class="chart-wrap">
+          <canvas id="chart-macro" aria-label="美國非農就業落差與殖利率對比圖"></canvas>
+        </div>
+        <ul class="fact-list" style="margin-top: var(--space-md);">
+          <li class="fact-item"><span class="fact-key">11 月失業率 / 平均時薪年增</span><span class="fact-val">4.0%（前值 4.1%） / +3.0%（月增 +0.2%）</span></li>
+          <li class="fact-item"><span class="fact-key">11 月 ISM 服務業就業分項</span><span class="fact-val val-neg">48.9（落入緊縮區間）</span></li>
+          <li class="fact-item"><span class="fact-key">美元指數 (DXY) / 美債 2s10s 利差</span><span class="fact-val">105.03（連六紅、18 個月高） / +22 bps</span></li>
+        </ul>
+      </div>
+
+      <!-- Module B -->
+      <div class="panel-leaf" data-panel-cat="ai_credit">
+        <h3 class="panel-title">模組 B｜AI 算力信用利差階梯與變現分化</h3>
+        <p class="panel-subtitle">債權人對 BBB- 舉債建算力模式要求近 9% 殖利率；OpenAI 營收停滯 500 億美元對比 Anthropic 衝上 810 億美元。</p>
+        <div class="chart-wrap">
+          <canvas id="chart-credit" aria-label="美國 10 年期公債與甲骨文各天期美元債殖利率階梯圖"></canvas>
+        </div>
+        <ul class="fact-list" style="margin-top: var(--space-md);">
+          <li class="fact-item"><span class="fact-key">OpenAI 年化營收 vs 2030 前算力承諾</span><span class="fact-val val-neg">500 億美元（落後 Q4 目標 20%） / 7,500 億美元</span></li>
+          <li class="fact-item"><span class="fact-key">OpenAI 帳上現金 / 融資估值調整</span><span class="fact-val">逾 1,300 億美元 / 1.4 兆下修至 1.25 兆美元</span></li>
+          <li class="fact-item"><span class="fact-key">Anthropic 年化營收（納入那斯達克 100）</span><span class="fact-val val-pos">810 億美元（音訊逐字稿載 811 億美元）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col-equal" style="margin-bottom: var(--space-lg);">
+      <!-- Module C -->
+      <div class="panel-leaf" data-panel-cat="crypto_pqc ai_credit">
+        <h3 class="panel-title">模組 C｜跨市場極端分化與流動性斷頭清算（12/4）</h3>
+        <p class="panel-subtitle">資金自高槓桿算力租賃與加密資產出逃，單日狂湧至後量子密碼（PQC）資安三強（PANW / CRWD / ZS 漲逾 13%）。</p>
+        <div class="chart-wrap-tall">
+          <canvas id="chart-divergence" aria-label="12月4日全球各類資產單日漲跌幅對比圖"></canvas>
+        </div>
+        <ul class="fact-list" style="margin-top: var(--space-md);">
+          <li class="fact-item"><span class="fact-key">比特幣 12/4 收盤與 12/5 盤中急殺低點</span><span class="fact-val val-neg">$51,809（-12.4%） / 週末一度跌穿 $42,000</span></li>
+          <li class="fact-item"><span class="fact-key">川普媒體 4.5 億美元 BTC 抵押貸款（LTV 87%）</span><span class="fact-val val-neg">被迫緊急補繳 2,500 萬美元保證金</span></li>
+          <li class="fact-item"><span class="fact-key">台灣金融業 AI 駭客事件 / 現貨黃金週四高點</span><span class="fact-val">24 家機構財損近 6,000 萬元 / $3,765（+1.99%）</span></li>
+        </ul>
+      </div>
+
+      <!-- Module D -->
+      <div class="panel-leaf" data-panel-cat="taiwan_semi">
+        <h3 class="panel-title">模組 D｜台股籌碼壓力測試與外資期現貨對峙</h3>
+        <p class="panel-subtitle">台股週四站上 42,043.09 點（101 檔漲停），週五外資大砍 412.18 億元壓盤跌 1,079.63 點，惟全週仍大漲 1,655.38 點（+4.21%）。</p>
+        <div class="chart-wrap-tall">
+          <canvas id="chart-taiwan" aria-label="台股加權指數與外資期貨成本防線對照圖"></canvas>
+        </div>
+        <ul class="fact-list" style="margin-top: var(--space-md);">
+          <li class="fact-item"><span class="fact-key">外資今年累計賣超台股 / 台積電外資持股比</span><span class="fact-val val-neg">3.42 兆元 / 降至 67.59%（原 72.74%）</span></li>
+          <li class="fact-item"><span class="fact-key">外資台指期空單平均成本 / 12/4 回補口數</span><span class="fact-val">40,012 點（逆價差 273.46 點） / 回補 3,441 口</span></li>
+          <li class="fact-item"><span class="fact-key">台灣 2027 名目 GDP 預測 / 民間消費比重</span><span class="fact-val">38.65 兆元 / 今年跌破 40%（內消外長）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cross-Asset Sortable & Filterable Matrix Table -->
+    <div class="panel-leaf">
+      <h3 class="panel-title">全球主要市場與資產本週表現矩陣（互動篩選與排序）</h3>
+      <p class="panel-subtitle">彙整美股四大指數、費半、台股、公債、匯率、大宗商品與焦點個股之 12/4 收盤水準與結構特徵。</p>
+
+      <div class="table-controls">
+        <div class="field-group">
+          <label class="field-label" for="asset-cat-filter">依資產類別篩選</label>
+          <select id="asset-cat-filter" class="select-control" onchange="filterAssetTable()">
+            <option value="all">全部資產與焦點標的（16 項）</option>
+            <option value="equity">主要股市指數</option>
+            <option value="rates_fx">利率、匯率與大宗商品</option>
+            <option value="tech_credit">AI 算力、資安與加密清算</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="asset-search">關鍵字搜尋（指數／個股／背景）</label>
+          <input id="asset-search" type="search" class="input-control" placeholder="例如：輝達、台積電、黃金…" oninput="filterAssetTable()">
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="asset-table">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn" onclick="sortAssetTable('name')">資產類別 / 關鍵標的 ⇅</button></th>
+              <th class="num"><button type="button" class="sort-btn" onclick="sortAssetTable('close')">12/4 收盤 / 最新水準 ⇅</button></th>
+              <th class="num"><button type="button" class="sort-btn" onclick="sortAssetTable('dayChg')">12/4 單日變動 ⇅</button></th>
+              <th class="num"><button type="button" class="sort-btn" onclick="sortAssetTable('weekChg')">單週 / 關鍵幅度 ⇅</button></th>
+              <th>核心驅動背景與來源</th>
+            </tr>
+          </thead>
+          <tbody id="asset-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SHORT-SELLER 5 PILLARS -->
+  <section id="sec-shortseller" aria-labelledby="h-short">
+    <div class="section-head">
+      <h2 class="section-head-title" id="h-short">02｜放空避險基金（Short-Seller）五大利空深度鑑識研究</h2>
+      <span class="section-head-tag">事件驅動對沖基金 × 財報鑑識視角</span>
+    </div>
+    <p class="section-sub">本週市場的急殺並非單純技術面修正，而是「公司治理破口、AI 信用違約定價、估值折現率上移」三重共振的結構性警訊。</p>
+
+    <div class="short-grid">
+      <article class="short-card" data-category="ai_credit">
+        <div class="short-card-head">
+          <div>
+            <span class="short-idx">PILLAR 01 · 會計治理紅旗</span>
+            <h3 class="short-title">輝達延後 10-Q 季報與內控失效</h3>
+          </div>
+          <span class="status-stamp status-red">-7.81%</span>
+        </div>
+        <ul class="short-evidence">
+          <li>近 20 年首度延後提交 10-Q 季報，12/4 單日蒸發 <strong>2,810 億美元</strong>市值（收 $138.81）。</li>
+          <li>審計委員會宣告普華永道（PwC）先前內控有效性報告<strong>「不應再予信賴」</strong>。</li>
+          <li>董事會 11/8 啟動獨立調查，鎖定黃仁勳與 Megaspeed 前高層及員工關係、前高層與美超微（SMCI）業務往來，並重查對台灣受管制產品出貨合規性。</li>
+          <li>標普全球評級（S&amp;P）列入負面降評觀察名單；繼 12/4 參院聽證逾三小時後，<strong>12 月 10 日</strong>將赴美眾院情報委員會機密聽證會。</li>
+        </ul>
+        <div class="short-thesis">
+          <strong>放空交易邏輯：</strong>「高層基調失靈（Tone at the Top）＋舉報管道受阻＋延後 10-Q」為機構最忌諱的治理折價訊號，將長期壓抑本益比並迫使主動型基金減碼。
+        </div>
+      </article>
+
+      <article class="short-card" data-category="ai_credit">
+        <div class="short-card-head">
+          <div>
+            <span class="short-idx">PILLAR 02 · 算力信用鏈斷裂</span>
+            <h3 class="short-title">OpenAI 停滯引爆 AI 算力債信危機</h3>
+          </div>
+          <span class="status-stamp status-red">CDS 384.87 bps</span>
+        </div>
+        <ul class="short-evidence">
+          <li>《華爾街日報》披露 OpenAI 11 月底年化營收停滯於 <strong>500 億美元</strong>（落後 Q4 目標近 20%），GPT-6.2 反響平淡，IPO 推遲至明年，融資估值由 1.4 兆下修至 <strong>1.25 兆美元</strong>。</li>
+          <li>帳上現金雖逾 1,300 億美元，但 2030 年前算力採購承諾高達 <strong>7,500 億美元</strong>；反觀競爭對手 Anthropic 年化營收衝上 <strong>810 億美元</strong>（納入那斯達克 100）。</li>
+          <li>甲骨文（信評僅 BBB-）5 年期 CDS 飆至 <strong>384.87 bps</strong> 創高，2036 年債殖利率衝上 <strong>8.91%</strong>、股價跌 9.44%；軟銀盤中振幅達 <strong>25.4%</strong>。</li>
+        </ul>
+        <div class="short-thesis">
+          <strong>放空交易邏輯：</strong>精準狙擊「舉高息債購買 GPU、單押單一客戶長約」之脆弱鏈條——作空 CoreWeave、Nebius、IREN（單日跌逾 11%）及高財務槓桿伺服器廠 SMCI、DELL（跌逾 5%）。
+        </div>
+      </article>
+
+      <article class="short-card" data-category="macro">
+        <div class="short-card-head">
+          <div>
+            <span class="short-idx">PILLAR 03 · 利率折現懲罰</span>
+            <h3 class="short-title">5% 無風險利率下的估值壓縮陷阱</h3>
+          </div>
+          <span class="status-stamp status-amber">PE 20x → 18.5x</span>
+        </div>
+        <ul class="short-evidence">
+          <li>美國 10 年期公債殖利率連續四日站穩 <strong>5.02%–5.08%</strong>，奠定高資本成本環境。</li>
+          <li>11 月非農轉負（<strong>-6,000 人</strong>）且前兩月下修 7.8 萬人，若聯準會 12/9 仍升息 1 碼（定價 88%），經濟將面臨「高實質利率＋景氣降溫」的停滯性通膨夾擊。</li>
+          <li>11 家華爾街機構對 2027 年底標普 500 平均目標價為 <strong>8,591 點</strong>（高盛/摩根大通/瑞銀/富國 8,200、大摩/巴克萊 8,700、德銀/傑富瑞 9,000），惟瑞銀已將目標本益比由 20 倍下修至 <strong>18.5 倍</strong>。</li>
+        </ul>
+        <div class="short-thesis">
+          <strong>放空交易邏輯：</strong>在 5% 無風險收益面前，缺乏正向自由現金流的高估值 AI 應用股與軟體股（如財測失利重挫 5% 的 Salesforce）面臨最猛烈的現金流折現殺估值。
+        </div>
+      </article>
+
+      <article class="short-card" data-category="crypto_pqc">
+        <div class="short-card-head">
+          <div>
+            <span class="short-idx">PILLAR 04 · 量子與脫鉤雙殺</span>
+            <h3 class="short-title">後量子破密恐慌與跨國法規脫鉤</h3>
+          </div>
+          <span class="status-stamp status-red">BTC -12.4%</span>
+        </div>
+        <ul class="short-evidence">
+          <li>美科技大廠公開呼籲加速升級抗量子加密，引發公私鑰失效恐慌：比特幣單日暴跌 <strong>12.4%</strong> 至 $51,809（12/5 盤中破 <strong>4.2 萬美元</strong>），Strategy 跌 15.5%、Coinbase 跌 9.9%。</li>
+          <li>川普媒體以比特幣抵押的 4.5 億美元貸款（部分 LTV 門檻 87%）遭追繳 <strong>2,500 萬美元</strong>保證金。</li>
+          <li>台灣近期 24 家金融機構遭 AI 駭客攻擊（財損近 6,000 萬元）；中國發改委《第 49 號令》12/1 無過渡期生效全面管制境外 AI／半導體投資。</li>
+        </ul>
+        <div class="short-thesis">
+          <strong>放空交易邏輯：</strong>執行配對交易（Pair Trade）——作空缺乏遷移路徑的高槓桿幣圈股，同步作多受惠後量子升級紅利的資安三強（PANW / CRWD / ZS 單日飆逾 13%）。
+        </div>
+      </article>
+
+      <article class="short-card" data-category="taiwan_semi">
+        <div class="short-card-head">
+          <div>
+            <span class="short-idx">PILLAR 05 · 籌碼鎖定格局</span>
+            <h3 class="short-title">台股外資提款 3.42 兆與十萬口空單</h3>
+          </div>
+          <span class="status-stamp status-red">103,586 口</span>
+        </div>
+        <ul class="short-evidence">
+          <li>外資今年累計大賣台股 <strong>3.42 兆元</strong>，對台積電持股比例由 72.74% 降至 <strong>67.59%</strong>。</li>
+          <li>12/4 外資單日賣超現貨 <strong>412.18 億元</strong>，台股收 40,963.46 點（跌 1,079.63 點）、台積電收 2,260 元（-2.38%）。</li>
+          <li>台指期外資淨空單仍高達 <strong>103,586 口</strong>，平均成本 <strong>40,012 點</strong>，現期貨逆價差擴大至 273.46 點，外資期貨未實現虧損達 <strong>140.4 億元</strong>。</li>
+        </ul>
+        <div class="short-thesis">
+          <strong>放空交易邏輯：</strong>外資採「壓現貨、護期貨」防禦鎖定架構；在 40,012 點期貨成本區攻防未明且 12/10 輝達聽證會召開前，高檔套牢區反壓沉重，嚴忌融資追價。
+        </div>
+      </article>
+    </div>
+
+    <div class="iron-rule-box">
+      <h4>放空避險基金核心警語：盯緊「信用市場領先股市」的鐵律</h4>
+      <p>股票市場常受敘事與散戶情緒迷惑，但信用市場（債券與 CDS）從不說謊。當甲骨文（BBB-）的 2036 年期美元債殖利率飆升至 8.91%、5 年期 CDS 擴大至 384.87 bps，且標普全球評級將輝達列入負面觀察名單時，代表華爾街債權人已正式對「舉債式 AI 軍備競賽」要求高風險溢價。在信用利差收斂前，任何反彈皆應視為汰弱留強的換股窗口。</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PHYSICAL SEMICONDUCTOR MOAT -->
+  <section id="sec-semiconductor" aria-labelledby="h-semi">
+    <div class="section-head">
+      <h2 class="section-head-title" id="h-semi">03｜實體半導體產值與先進製造硬護城河</h2>
+      <span class="section-head-tag">基本面實質產值 × 不可替代製程與電力瓶頸</span>
+    </div>
+    <p class="section-sub">金融市場因會計治理與舉債算力爆發劇烈拋售，但實體半導體製造與資料中心電力瓶頸卻創下歷史級擴張週期——釐清「虛擬金融泡沫」與「實體製造護城河」的根本差異。</p>
+
+    <div class="two-col-asymmetric">
+      <div class="panel-leaf" data-panel-cat="taiwan_semi">
+        <h3 class="panel-title">WSTS 全球半導體銷售額歷史性上修（2026–2027）</h3>
+        <p class="panel-subtitle">2026 年產值上修至 1.803 兆美元（+126.6% 創史上最大增幅），2027 年首度衝破 2 兆大關至 2.599 兆美元。</p>
+        <div class="chart-wrap">
+          <canvas id="chart-wsts" aria-label="WSTS 2026至2027全球半導體與記憶體產值預測圖"></canvas>
+        </div>
+        <ul class="fact-list" style="margin-top: var(--space-md);">
+          <li class="fact-item"><span class="fact-key">2026 年全球記憶體產值（年增 +344.8%）</span><span class="fact-val pos">1.023 兆美元</span></li>
+          <li class="fact-item"><span class="fact-key">2026 年非記憶體邏輯／其他半導體推算</span><span class="fact-val">0.780 兆美元（1.803 − 1.023）</span></li>
+          <li class="fact-item"><span class="fact-key">英飛凌產業警訊：高壓功率半導體與電力設備</span><span class="fact-val val-warn">供需吃緊至少持續至 2027 年</span></li>
+        </ul>
+      </div>
+
+      <div class="milestone-list" data-panel-cat="taiwan_semi">
+        <article class="milestone-item">
+          <span class="milestone-tag">2026/12/04 · 美國亞利桑那州 Fab 5 動土</span>
+          <h4>台積電美利堅生態系確立：累計投資 2,650 億美元、導入 A14</h4>
+          <p>台積電於 12/4 舉行亞利桑那州第五期晶圓廠（Fab 5）動土典禮，美國總統川普與蘋果、超微（AMD）、博通、高通執行長齊聚力挺。整體在美投資維持 <strong>2,650 億美元</strong>，規劃涵蓋 <strong>12 座晶圓與先進封裝廠</strong>並導入至 <strong>A14（1.4 奈米）</strong>最先進製程；蘋果庫克證實 2026 年亞利桑那廠將為蘋果生產逾 <strong>1 億顆</strong>晶片。</p>
+        </article>
+
+        <article class="milestone-item">
+          <span class="milestone-tag">競爭對手延宕 · 2 奈米以上獨占鞏固</span>
+          <h4>日本 Rapidus 2 奈米 AI 高性能版量產延至 2028 年度以後</h4>
+          <p>日本官方力挺的 Rapidus 宣布將 2 奈米「AI 高性能版」量產時程延後至 2028 年度以後，進一步確立台積電在全球最先進製程代工的不可替代性。</p>
+        </article>
+
+        <article class="milestone-item">
+          <span class="milestone-tag">2026/12/03 – 12/04 · 台灣在地政策與矽光子報捷</span>
+          <h4>龍科三期行政院正式核定 ＋ 聯發科 COUPE 光互連晶片定案</h4>
+          <p>行政院 12/3 核定延宕三年的<strong>龍潭科學園區三期擴建計畫</strong>，確立台積電先進製程擴產用地；同日聯發科（2454）宣布結盟美國光互連商 Ayar Labs，基於台積電 <strong>COUPE 光子引擎平台</strong>完成多款光互連架構晶片設計定案（Tape-out），強化下世代 AI ASIC 與「光進銅退」接單實力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MASTERS STRATEGY, ALLOCATION CALCULATOR & STRESS SIMULATOR -->
+  <section id="sec-masters" aria-labelledby="h-masters">
+    <div class="section-head">
+      <h2 class="section-head-title" id="h-masters">04｜世界頂尖投資大師短、中、長期因應對策與實戰模擬器</h2>
+      <span class="section-head-tag">五大巨擘跨週期配置 × 壓力測試情境引擎</span>
+    </div>
+    <p class="section-sub">整合華倫·巴菲特、霍華·馬克斯、史丹利·德魯肯米勒、雷·達里歐與賽斯·卡拉曼五大投資大師框架，建構「短防禦、中換軌、長複利」資產防線。</p>
+
+    <!-- 5 Masters Wisdom Grid -->
+    <div class="masters-grid">
+      <div class="master-card">
+        <div class="master-role">誠信治理 × 安全邊際</div>
+        <h3 class="master-name">華倫·巴菲特</h3>
+        <p class="master-quote">12/1 以 96 歲高齡辭世，留存逾 3,500 億美元波克夏現金庫。「誠信治理一票否決制」：會計內控失效企業在徹底修復前絕不列入長抱核心。</p>
+      </div>
+      <div class="master-card">
+        <div class="master-role">信用週期 × 第二層思維</div>
+        <h3 class="master-name">霍華·馬克斯</h3>
+        <p class="master-quote">緊盯甲骨文 CDS（384.87 bps），在市場殺估值時精準區分「概念包裝者」與「真實瓶頸擁有者」，嚴避 BBB- 邊緣舉債算力鏈。</p>
+      </div>
+      <div class="master-card">
+        <div class="master-role">總經流動性 × 極致防禦</div>
+        <h3 class="master-name">史丹利·德魯肯米勒</h3>
+        <p class="master-quote">在 12/9 FOMC 與 12/10 聽證會不確定性前降槓桿、嚴禁融資，將 35% 資金配置於現金與短天期美債靜待不對稱報酬窗口。</p>
+      </div>
+      <div class="master-card">
+        <div class="master-role">全天候風險平價 × 地緣週期</div>
+        <h3 class="master-name">雷·達里歐</h3>
+        <p class="master-quote">配置投資級債券與黃金（本週衝高 $3,765）對沖美中《第 49 號令》脫鉤、債務擴張與停滯性通膨之長週期風險。</p>
+      </div>
+      <div class="master-card">
+        <div class="master-role">現金選擇權 × 下檔保護</div>
+        <h3 class="master-name">賽斯·卡拉曼</h3>
+        <p class="master-quote">短天期美債鎖定 4.8%–5.0% 無風險息收即是免費的「現金選擇權」，保留充足購買力於恐慌超跌時分批承接錯殺龍頭。</p>
+      </div>
+    </div>
+
+    <!-- Interactive Allocation Calculator + Action Checklist -->
+    <div class="two-col-asymmetric card-wrapper" style="margin-bottom: var(--space-lg);">
+      <div class="panel-leaf">
+        <h3 class="panel-title">互動式大師資產配置計算器（狀態自動儲存）</h3>
+        <p class="panel-subtitle">選擇投資週期並調整可支配投資總額，即時換算四大資產類別金額與操作標的指引。</p>
+
+        <div class="horizon-tabs" role="group" aria-label="選擇投資週期">
+          <button type="button" class="btn-secondary" data-horizon="short" aria-pressed="true" onclick="setHorizon('short')">短期防禦（1–3 個月）</button>
+          <button type="button" class="btn-secondary" data-horizon="mid" aria-pressed="false" onclick="setHorizon('mid')">中期換軌（6–18 個月）</button>
+          <button type="button" class="btn-secondary" data-horizon="long" aria-pressed="false" onclick="setHorizon('long')">長期複利（3–5 年以上）</button>
+        </div>
+
+        <div class="slider-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="slider-capital">滑動調整可配置總資本（萬元）</label>
+            <input id="slider-capital" type="range" class="charter-slider" min="100" max="10000" step="50" value="1000" oninput="syncCapitalFromSlider(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-capital">輸入金額（萬元）</label>
+            <input id="input-capital" type="number" class="input-control" min="10" max="100000" step="10" value="1000" oninput="syncCapitalFromNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="two-col-equal" style="align-items: center;">
+          <div class="chart-wrap" style="min-height: 240px; height: 240px;">
+            <canvas id="chart-allocation" aria-label="大師建議資產配置比重圖"></canvas>
+          </div>
+          <div>
+            <div id="horizon-summary-box" style="background: var(--surface-container); padding: var(--space-md); border-left: 3px solid var(--primary); margin-bottom: var(--space-sm);"></div>
+            <div class="alloc-rows" id="alloc-rows"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Horizon Playbook & Action Checklist -->
+      <div class="panel-cream">
+        <h3 class="panel-title">大師實戰執行紀律檢核表（Action Checklist）</h3>
+        <p class="panel-subtitle">依據本週報告建議之三條即刻行動紀律與閥值控管，勾選狀態將自動保存。</p>
+        <div id="action-checklist"></div>
+        <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn-secondary" id="btn-reset-checklist" onclick="resetChecklist(this)">重設檢核進度</button>
+          <span id="checklist-progress" class="field-label">已完成 0 / 5 項</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stress-Testing Scenario Simulator -->
+    <div class="panel-leaf" style="margin-bottom: var(--space-lg);">
+      <h3 class="panel-title">總經與事件壓力測試情境模擬器（Scenario Stress-Testing Engine）</h3>
+      <p class="panel-subtitle">點擊切換下週（12/7–12/11）三大關鍵變數觸發情境，檢視各類資產風險燈號與大師即時應對指引。</p>
+
+      <div class="scenario-btn-grid" role="group" aria-label="選擇壓力測試情境">
+        <button type="button" class="scenario-btn" data-scenario="base" aria-pressed="true" onclick="setScenario('base')">
+          <span class="scenario-btn-code">BASE CASE · 當前基準 (12/5)</span>
+          <span class="scenario-btn-title">非農 -6K × 美債 5.02% × 空單 10.3 萬口</span>
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="hawkish" aria-pressed="false" onclick="setScenario('hawkish')">
+          <span class="scenario-btn-code">SCENARIO A · 鷹派衝擊 (12/9)</span>
+          <span class="scenario-btn-title">FOMC 升息 1 碼且點陣圖維持 2027 高利率</span>
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="governance" aria-pressed="false" onclick="setScenario('governance')">
+          <span class="scenario-btn-code">SCENARIO B · 治理修復 (12/10)</span>
+          <span class="scenario-btn-title">黃仁勳聽證無違規且 10-Q 補件完成</span>
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="taiex_break" aria-pressed="false" onclick="setScenario('taiex_break')">
+          <span class="scenario-btn-code">SCENARIO C · 籌碼破線測試</span>
+          <span class="scenario-btn-title">台股跌破外資成本 40,012 點＋除息檢驗</span>
+        </button>
+      </div>
+
+      <div class="scenario-output" id="scenario-output"></div>
+    </div>
+
+    <!-- Next Week Calendar & Trigger Matrix -->
+    <div class="panel-leaf">
+      <h3 class="panel-title">下週（12/07 – 12/11）關鍵行事曆與加減碼閥值矩陣（Trigger Matrix）</h3>
+      <p class="panel-subtitle">嚴格對應四項重大政策／聽證事件與兩大信用／籌碼警戒線。</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>時間 / 監控維度</th>
+              <th>關鍵事件與監測指標</th>
+              <th>觸發閥值 / 轉折點定義</th>
+              <th>大師對應決策指令</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>12 月 7 日（週一）</strong></td>
+              <td>立法院財委會排審國安基金擴編草案</td>
+              <td>規模由 5,000 億元擴增至 <strong>1 兆至 2 兆元</strong></td>
+              <td>評估台股長線護盤量能，作為內資承接信心錨點</td>
+            </tr>
+            <tr>
+              <td><strong>12 月 8–9 日（週二至三）</strong></td>
+              <td>聯準會 FOMC 利率決策與最新點陣圖</td>
+              <td>升息 1 碼（定價 88%）後是否釋出 2027 放緩訊號</td>
+              <td>若點陣圖鷹派，維持短期 <strong>35% 現金與短天期美債</strong>防禦配置</td>
+            </tr>
+            <tr>
+              <td><strong>12 月 10 日（週四）</strong></td>
+              <td>黃仁勳眾院情報委員會機密聽證 ＋ 台積電除息</td>
+              <td>10-Q 補件進展與管制合規結論；台積電填息動能與 41,000 點支撐</td>
+              <td>未釐清內控前恪守巴菲特「誠信一票否決制」；台積電採 4–5 批往下承接</td>
+            </tr>
+            <tr>
+              <td><strong>台股籌碼警戒線</strong></td>
+              <td>外資台指期未平倉淨空單與成本線</td>
+              <td>淨空單回補至 <strong>100,000 口以下</strong>；指數守穩 <strong>40,012 點</strong></td>
+              <td>未確認築底前嚴禁融資與槓桿型 ETF，避開追價高檔套牢區</td>
+            </tr>
+            <tr>
+              <td><strong>AI 信用風險紅線</strong></td>
+              <td>甲骨文 5 年期 CDS ＋ 1 月中旬台積電法說</td>
+              <td>CDS 顯著回落至 <strong>250 bps</strong> 安全水位以下（目前 384.87 bps）</td>
+              <td>CDS 收斂後方將 AI 權重由 15% 換軌拉升至中期 <strong>35%</strong>（資安/電力/台積電）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DATA AUDIT TRAIL -->
+  <section id="sec-audit" aria-labelledby="h-audit">
+    <div class="section-head">
+      <h2 class="section-head-title" id="h-audit">05｜資料鑑識審計追蹤表（Data Audit Trail）與透明公式</h2>
+      <span class="section-head-tag">100% 專案來源對齊 · 無造假推估</span>
+    </div>
+    <p class="section-sub">本報告所有數值、公式推算與事件日期皆嚴格源自專案三份文獻，支援關鍵字過濾與 CSV 審計表匯出。</p>
+
+    <div class="panel-leaf">
+      <div class="table-controls">
+        <div class="field-group">
+          <label class="field-label" for="audit-search">搜尋審計指標／公式／出處</label>
+          <input id="audit-search" type="search" class="input-control" placeholder="搜尋例如：CDS、非農、WSTS、台指期…" oninput="filterAuditTable()">
+        </div>
+        <div>
+          <button type="button" class="btn-primary" onclick="exportAuditCsv()">匯出審計追蹤表 (.CSV)</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>指標名稱</th>
+              <th class="num">原始 / 推算數值</th>
+              <th>透明計算公式與定義</th>
+              <th>來源文獻與確切出處</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <p><strong>機構研究聲明與資料來源彙整：</strong>本儀表板內容依據《20261205 本周全球市場衝擊型財經新聞深入研究報告.docx》、《2026年12月第1週全球財經深度研討放空避險基金利空剖析與頂尖大師短中長期策略.pdf》與《20261205 財經簡報逐字稿》彙編建置；引用機構含美國勞工統計局（BLS）、WSTS、波克夏海瑟威、台積電、AP News、Reuters、Trading Economics、鉅亨網、經濟日報、時報資訊、TechNews、CMoney 與口袋證券。本頁面僅供機構研究與互動分析使用，不構成個別投資要約。</p>
+</footer>
+
+<api-shim></api-shim>
+
+<script>
+// ==================== 1. DATASET DEFINITIONS (Backtick strings, zero unescaped apostrophes) ====================
+
+const ASSET_DATA = [
+  { name: `標普 500 指數 (S&P 500)`, cat: `equity`, close: 7297.07, closeDisp: `7,297.07 點`, dayChg: -1.47, dayDisp: `-1.47% ~ -1.50%`, weekChg: -0.01, weekDisp: `-0.42 點（近持平）`, note: `週五跌 108.91 點吐光週線漲幅，但上漲家數仍多於下跌家數（AP News、鉅亨網）` },
+  { name: `那斯達克綜合指數 (Nasdaq)`, cat: `equity`, close: 24186.78, closeDisp: `24,186.78 點`, dayChg: -2.37, dayDisp: `-2.37% ~ -2.40%`, weekChg: 0.20, weekDisp: `+0.20%（+57.28 點）`, note: `週五重挫 586.24 點，受輝達大跌 7.8% 與 OpenAI 營收雜音拖累（AP News、鉅亨網）` },
+  { name: `道瓊工業指數 (DJIA)`, cat: `equity`, close: 50760.79, closeDisp: `50,760.79 點`, dayChg: -0.77, dayDisp: `-0.77% ~ -0.80%`, weekChg: -0.03, weekDisp: `-14.15 點（守五萬）`, note: `醫療防禦股撐盤曾連七紅，週五跌 396.08 點仍穩守五萬點整數關卡（AP News、新華社）` },
+  { name: `羅素 2000 指數 (Russell 2000)`, cat: `equity`, close: 2772.90, closeDisp: `2,772.90 點`, dayChg: -0.20, dayDisp: `-0.20%`, weekChg: 0.80, weekDisp: `+0.80%（+22.61 點）`, note: `年初至今累計漲 11.7%，展現較大型科技股更強之抗震力（AP News）` },
+  { name: `費城半導體指數 (SOX)`, cat: `equity`, close: 9362.00, closeDisp: `~9,362 點*`, dayChg: -6.40, dayDisp: `-6.40%`, weekChg: -6.40, weekDisp: `12/3 站上 10,002 點後急殺`, note: `12/3 收 10,002.29 點，12/4 遭輝達拖累單日暴跌 6.4% 推算收 ~9,362 點（鉅亨網）` },
+  { name: `台股加權指數 (TAIEX)`, cat: `equity`, close: 40963.46, closeDisp: `40,963.46 點`, dayChg: -2.57, dayDisp: `-2.57%（-1,079.63 點）`, weekChg: 4.21, weekDisp: `+4.21%（+1,655.38 點）`, note: `週四高見 42,043.09 點，週五外資砍 412.2 億；台積電收 2,260 元 (-2.38%)（時報資訊、口袋證券）` },
+  { name: `美國 10 年期公債殖利率`, cat: `rates_fx`, close: 5.02, closeDisp: `5.02%（週中 5.08%）`, dayChg: -0.06, dayDisp: `非農後小回落`, weekChg: 0.08, weekDisp: `週線微升約 +8 bps`, note: `連四日站穩 5% 上方，2 年期 4.80%，2s10s 利差 +22 bps（Trading Economics、Landaas）` },
+  { name: `美元指數 (DXY)`, cat: `rates_fx`, close: 105.03, closeDisp: `105.03`, dayChg: 0.30, dayDisp: `連六紅創 18 個月高`, weekChg: 0.80, weekDisp: `避險與升息預期支撐`, note: `FOMC 升息 1 碼機率達 88% 支撐美元走強（Reuters）` },
+  { name: `布蘭特原油 (Brent)`, cat: `rates_fx`, close: 91.63, closeDisp: `$91.63 / 桶`, dayChg: -1.40, dayDisp: `-1.40%`, weekChg: -1.40, weekDisp: `需求疑慮壓抑週尾`, note: `荷姆茲海峽傳出油輪爆炸事件，但需求疑慮壓抑週尾油價（Toledo Blade/AP）` },
+  { name: `現貨黃金 (XAU/USD)`, cat: `rates_fx`, close: 3741.48, closeDisp: `~$3,741.48`, dayChg: 1.99, dayDisp: `週四衝高 $3,765 (+1.99%)`, weekChg: 1.99, weekDisp: `貴金屬強勢反彈`, note: `受美國服務業就業收縮至 48.9 與中東地緣緊張支撐（Mitrade）` },
+  { name: `輝達 (NVDA-US)`, cat: `tech_credit`, close: 138.81, closeDisp: `$138.81`, dayChg: -7.81, dayDisp: `-7.81%`, weekChg: -7.81, weekDisp: `單日蒸發 2,810 億美元`, note: `近 20 年首延 10-Q、PwC 報告失效、參院聽證逾 3 小時、12/10 赴眾院（BigGo、經濟日報）` },
+  { name: `甲骨文 (ORCL-US)`, cat: `tech_credit`, close: 97.52, closeDisp: `$97.52`, dayChg: -9.44, dayDisp: `-9.44%`, weekChg: -9.44, weekDisp: `5Y CDS 384.87 bps 創高`, note: `創逾三年新低，2036 年美元債殖利率衝上 8.91%、BBB- 邊緣信評（鉅亨網）` },
+  { name: `PQC 後量子資安三強均值`, cat: `tech_credit`, close: 114.00, closeDisp: `PANW / CRWD / ZS`, dayChg: 14.00, dayDisp: `+14.0%（單日逾 +13%）`, weekChg: 14.00, weekDisp: `逆勢掀漲停／大漲潮`, note: `美國推動後量子加密升級與台灣 24 家金融機構遭 AI 駭客事件催化（經濟日報、深度研討）` },
+  { name: `Anthropic（企業 AI 變現）`, cat: `tech_credit`, close: 810.00, closeDisp: `年化營收 810 億美元`, dayChg: 4.10, dayDisp: `+4.1%`, weekChg: 4.10, weekDisp: `納入那斯達克 100 指數`, note: `年化營收大幅領先 OpenAI 之 500 億美元，成為商業變現贏家（鉅亨網、音訊逐字稿）` },
+  { name: `二線算力租賃商均值`, cat: `tech_credit`, close: 88.50, closeDisp: `CRWV / NBIS / IREN`, dayChg: -11.50, dayDisp: `-11.5%（單日跌逾 11%）`, weekChg: -11.50, weekDisp: `放空機構主要狙擊標的`, note: `舉高息債建算力且高度依賴單一客戶長約，遭信用風險重擊（深度研討）` },
+  { name: `比特幣 (Bitcoin)`, cat: `tech_credit`, close: 51809.00, closeDisp: `$51,809（12/5 破 $42K）`, dayChg: -12.40, dayDisp: `-12.4%`, weekChg: -18.90, weekDisp: `週末恐慌拋售穿 4.2 萬`, note: `量子威脅恐慌引發多殺多清算，川普媒體 4.5 億貸款急補 2,500 萬美元保證金（Reuters、鉅亨網）` }
+];
+
+const HORIZON_PLANS = {
+  short: {
+    title: `短期策略（1–3 個月）｜德魯肯米勒＋卡拉曼「現金為王與事件避險」`,
+    desc: `嚴禁任何融資操作與槓桿型 ETF（2X/3X）；在 12/9 FOMC 與 12/10 輝達聽證會落地前，逢反彈出清 BBB- 邊緣算力租賃與加密槓桿標的，以短天期美債鎖定 4.8%–5.0% 無風險息收。`,
+    items: [
+      { name: `現金與短天期美債`, pct: 35, detail: `1–3 個月 T-Bills 與貨幣市場基金，鎖定近 5% 無風險息收與現金選擇權` },
+      { name: `投資級債券與實質黃金`, pct: 25, detail: `實質黃金（$3,741–$3,765）與高等級主權債，防範流動性擠兌` },
+      { name: `醫療與公用事業防禦股`, pct: 25, detail: `安進 (Amgen) 等高自由現金流防禦龍頭與發電公用事業` },
+      { name: `AI 核心護城河與後量子資安`, pct: 15, detail: `僅保留具備絕對技術與合規壟斷的 PQC 資安與台積電核心觀察倉` }
+    ]
+  },
+  mid: {
+    title: `中期策略（6–18 個月）｜霍華·馬克斯＋達里歐「信用排雷與結構換軌」`,
+    desc: `以第二層思維區分「概念包裝者」與「真實瓶頸擁有者」，等待甲骨文 CDS 回落至 250 bps 以下及 1 月中旬台積電法說會後，將 AI 與資安權重拉升至 35%。`,
+    items: [
+      { name: `AI 核心護城河與後量子資安`, pct: 35, detail: `PQC 資安（PANW/CRWD/ZS）、AI 電力／功率半導體（英飛凌，吃緊至 2027）、台積電與 HBM 鏈` },
+      { name: `防禦性價值股`, pct: 25, detail: `傳產必需品與醫療防禦股，平衡投資組合波動` },
+      { name: `高流動性戰略現金`, pct: 20, detail: `保留充沛彈性應對信用利差擴大時的錯殺買點` },
+      { name: `投資級債券與黃金`, pct: 20, detail: `在高利率環境獲取穩健票息與地緣避險保護` }
+    ]
+  },
+  long: {
+    title: `長期策略（3–5 年以上）｜巴菲特＋達里歐「核心複利與治理濾網」`,
+    desc: `恪守巴菲特「誠信治理一票否決制」，排除內控失靈與未修復治理瑕庛的企業；採定期定額或「往下三角形」分 4–5 批佈局 2027 年邁向 2.599 兆美元產值的半導體與雲端贏家。`,
+    items: [
+      { name: `高護城河成長龍頭`, pct: 55, detail: `先進製程獨占龍頭（台積電）、高現金流雲端與企業 AI 變現贏家（如 Anthropic 等）` },
+      { name: `防禦價值股`, pct: 20, detail: `跨國消費與醫療龍頭，提供穩定股息複利基礎` },
+      { name: `全天候債券與黃金配置`, pct: 15, detail: `達里歐風險平價架構，吸收主權債務擴張與美中脫鉤長期波動` },
+      { name: `戰略流動現金`, pct: 10, detail: `長期保留一成彈性資金作為黑天鵝事件安全邊際` }
+    ]
+  }
+};
+
+const ACTION_CHECKLIST_ITEMS = [
+  { id: `chk_1`, text: `體質清查：逢反彈出清 BBB- 高負債算力租賃（CRWV / NBIS / IREN）與加密高槓桿標的` },
+  { id: `chk_2`, text: `槓桿禁令：檢查帳戶確認零融資部位、零 2X/3X 槓桿型 ETF，預留 35% 短期現金／T-Bills` },
+  { id: `chk_3`, text: `結構換軌：將 AI 曝險由單一晶片轉往 PQC 資安、功率半導體電力瓶頸與台積電雙基地鏈` },
+  { id: `chk_4`, text: `治理濾網：套用巴菲特一票否決制，等待 12/10 聽證與 10-Q 補件修復前不盲目抄底` },
+  { id: `chk_5`, text: `紀律建倉：台股權值龍頭採定期定額或分 4–5 批往下承接，盯緊 40,012 點與 10 萬口空單防線` }
+];
+
+const STRESS_SCENARIOS = {
+  base: {
+    badge: `基準情境 · 警戒防禦`,
+    badgeClass: `status-amber`,
+    headline: `非農轉負 (-6,000 人) × 美債 5.02% × 甲骨文 CDS 384.87 bps`,
+    summary: `市場處於「就業降溫與通膨黏著」的停滯性通膨十字路口，信用市場率先對舉債型 AI 算力要求近 9% 殖利率。台股外資仍握 103,586 口空單且逆價差 273.46 點。`,
+    signals: [
+      { target: `短天期美債與現金（35%）`, status: `🟢 核心防禦`, detail: `鎖定 4.8%–5.0% 無風險利差` },
+      { target: `PQC 資安與實體電力半導體`, status: `🟢 結構受惠`, detail: `資金湧入抗量子升級與 2027 電力瓶頸鏈` },
+      { target: `舉債式 AI 算力租賃與加密槓桿`, status: `🔴 高危迴避`, detail: `CDS 破 384 bps、BTC 跌穿 4.2 萬引發追繳` },
+      { target: `台股權值股（台積電 2,260 元）`, status: `🟡 分批承接`, detail: `守穩外資成本 40,012 點前採 4–5 批向下佈局` }
+    ]
+  },
+  hawkish: {
+    badge: `高壓紅燈 · 估值再壓縮`,
+    badgeClass: `status-red`,
+    headline: `情境 A：12/9 FOMC 升息 1 碼且點陣圖維持 2027 年緊縮路徑`,
+    summary: `若鮑爾會後聲明淡化非農負成長（-6,000 人）並強調抗通膨，10 年期美債殖利率恐再度上攻 5.08%–5.25%，瑞銀 18.5 倍目標本益比將面臨進一步下修壓力。`,
+    signals: [
+      { target: `短天期美債與黃金（60% 合計）`, status: `🟢 全面防禦`, detail: `現金美債維持 35% 上限，黃金受停滯性通膨避險支撐` },
+      { target: `高本益比無現金流軟體股`, status: `🔴 猛烈拋售`, detail: `5% 以上折現率直接衝擊遠期估值` },
+      { target: `BBB- 邊緣科技債與算力鏈`, status: `🔴 違約風險升`, detail: `甲骨文 2036 債恐突破 9%，遠離所有高負債算力商` },
+      { target: `醫療與公用事業防禦股（25%）`, status: `🟢 抗震撐盤`, detail: `道瓊防禦屬性持續優於那斯達克` }
+    ]
+  },
+  governance: {
+    badge: `轉機綠燈 · 估值修復`,
+    badgeClass: `status-green`,
+    headline: `情境 B：12/10 黃仁勳眾院聽證確認無違規且 10-Q 補件完成`,
+    summary: `若輝達順利釐清 Megaspeed 與對台管制出貨合規問題並補交季報，同時甲骨文 5 年期 CDS 回落至 250 bps 以下，市場焦點將重新回歸 WSTS 2026–2027 半導體 2.599 兆美元實體擴張週期。`,
+    signals: [
+      { target: `台積電雙基地鏈與 COUPE 矽光子`, status: `🟢 領漲主軸`, detail: `龍科三期＋亞利桑那 Fab 5＋聯發科光互連獲估值修復` },
+      { target: `倉位由短期 15% 換軌至中期 35%`, status: `🟢 啟動加碼`, detail: `現金由 35% 降至 20%，換軌至 AI 核心護城河與 PQC` },
+      { target: `企業 AI 商業變現贏家`, status: `🟢 強者恆強`, detail: `Anthropic（810 億年化營收）等高毛利現金流龍頭受青睞` },
+      { target: `外資台指期空單回補`, status: `🟡 軋空動能`, detail: `若空單實質回補至 100,000 口以下將解除台股壓盤` }
+    ]
+  },
+  taiex_break: {
+    badge: `籌碼警報 · 成本防線攻防`,
+    badgeClass: `status-red`,
+    headline: `情境 C：台股跌破外資期貨成本 40,012 點＋12/10 台積電除息檢驗`,
+    summary: `若外資趁 12/10 台積電除息持續提款（今年已賣超 3.42 兆元）並壓低現貨回補其 103,586 口空單，指數將直接測試 40,012 點外資成本線與 12/7 國安基金擴編草案的政策護盤決心。`,
+    signals: [
+      { target: `融資與槓桿型 ETF`, status: `🔴 絕對禁止`, detail: `逆價差 273.46 點顯示短線波動極大，嚴防斷頭` },
+      { target: `台積電與權值龍頭`, status: `🟡 往下三角形`, detail: `禁止單點猜底，分 4–5 批於超跌恐慌區定期定額承接` },
+      { target: `國安基金規模擴編（5千億→1–2兆）`, status: `🟢 政策錨點`, detail: `關注 12/7 立院財委會審查進度與八大行庫承接力道` },
+      { target: `短天期美債與現金（35%）`, status: `🟢 保留子彈`, detail: `確保在 40,012 點測試期具備充足逆向購買力` }
+    ]
+  }
+};
+
+const AUDIT_DATA = [
+  { metric: `美國 11 月新增非農就業`, value: `-6,000 人`, formula: `實際 -6,000 − 市場預期 +90,000 = -96,000 人缺口；9–10 月合計下修 -78,000 人`, source: `研究報告.docx 第二章第 1 節 / BLS（12/4）、CEO.com.pl` },
+  { metric: `美國 11 月失業率與時薪`, value: `4.0% / 年增 3.0%`, formula: `失業率由前值 4.1% 降至 4.0%；平均時薪月增 +0.2%、年增 +3.0%`, source: `研究報告.docx 第二章第 1 節 / 深度研討.pdf 第二章第 1 節` },
+  { metric: `11 月 ISM 服務業就業分項`, value: `48.9`, formula: `跌破 50 榮枯線進入緊縮區間`, source: `研究報告.docx 第一章、第二章第 1 節 / Mitrade` },
+  { metric: `美國 10 年期與 2 年期公債殖利率`, value: `5.02% / 4.80%`, formula: `2s10s 殖利率曲線利差 = 5.02% − 4.80% = +22 bps；週中 10Y 高見 5.08%`, source: `深度研討.pdf 第一章表一、圖一 / Trading Economics` },
+  { metric: `FOMC 12/9 升息 1 碼市場定價`, value: `約 88%`, formula: `自週初 94% 下滑約 6 個百分點；掉期市場下修 2027 年升息預期約 8 bps`, source: `研究報告.docx 第二章第 1 節 / 深度研討.pdf 第二章第 1 節` },
+  { metric: `標普 500 收盤與 2027 預期本益比`, value: `7,297.07 點 / 18.5x`, formula: `12/4 跌 108.91 點（-1.47% ~ -1.50%），全週微跌 0.42 點；11 家投行 2027 目標均價 8,591 點；瑞銀下修 PE 20x→18.5x`, source: `研究報告.docx 表一 / 深度研討.pdf 表一、第二章第 1 節` },
+  { metric: `費城半導體指數推算收盤`, value: `~9,362 點`, formula: `12/3 收盤 10,002.29 × (1 − 0.0640) ≈ 9,362.15 點（單日 -6.40%）`, source: `深度研討.pdf 第一章表一附註 / 鉅亨網（12/4）` },
+  { metric: `輝達 (NVDA) 股價與市值蒸發`, value: `$138.81 / -7.81%`, formula: `12/4 單日暴跌 -7.81%，蒸發市值 2,810 億美元；近 20 年首延 10-Q、PwC 報告失效`, source: `深度研討.pdf 表一、第三章第 1 點 / BigGo 財經、經濟日報` },
+  { metric: `甲骨文 5 年期 CDS 與美元債殖利率`, value: `384.87 bps / 8.91%`, formula: `2031 債 8.47%（利差 +345 bps）、2050 債 8.73%（+371 bps）、2036 債 8.91%（+389 bps）；對比 10Y 美債 5.02%`, source: `深度研討.pdf 表一、圖一、第三章第 2 點 / 鉅亨網債市` },
+  { metric: `OpenAI vs Anthropic 年化營收`, value: `500 億 vs 810 億美元`, formula: `OpenAI 較 Q4 內部目標低近 20%（估值 1.4 兆→1.25 兆、2030 前算力承諾 7,500 億、現金逾 1,300 億）；Anthropic 810 億（逐字稿 811 億）`, source: `深度研討.pdf 第三章第 2 點 / 研究報告.docx / 音訊逐字稿` },
+  { metric: `後量子資安 (PQC) 三強單日均值`, value: `+14.0%`, formula: `PANW / CRWD / ZS 單日飆漲逾 13%，平均漲幅 +14.0%`, source: `深度研討.pdf 圖一右側、第三章第 4 點 / 經濟日報` },
+  { metric: `比特幣單日跌幅與川普媒體追繳`, value: `-12.4% / 2,500 萬美元`, formula: `12/4 收 $51,809（-12.4%），12/5 盤中破 $42,000；4.5 億美元抵押貸款（LTV 87%）補繳 2,500 萬美元`, source: `深度研討.pdf 圖一 / 研究報告.docx 第一章、第二章第 3 節` },
+  { metric: `台股收盤與外資籌碼壓力`, value: `40,963.46 點 / -103,586 口`, formula: `12/4 跌 1,079.63 點（-2.57%），全週仍漲 1,655.38 點（+4.21%）；外資年賣超 3.42 兆元、台積電持股 67.59%、空單成本 40,012 點、逆價差 273.46 點、浮虧 140.4 億元`, source: `深度研討.pdf 表一、第三章第 5 點 / CMoney、經濟日報、時報資訊` },
+  { metric: `WSTS 全球半導體與記憶體產值`, value: `1.803 兆 / 2.599 兆美元`, formula: `2026 年產值 1.803 兆（+126.6%），其中記憶體 1.023 兆（+344.8%），非記憶體 0.780 兆；2027 年 2.599 兆`, source: `深度研討.pdf 第二章第 2 節 / TechNews（12/2）` },
+  { metric: `台積電亞利桑那州投資與產線`, value: `2,650 億美元 / 12 座廠`, formula: `12/4 Fab 5 動土導入 A14（1.4 奈米）製程；2026 年為蘋果生產逾 1 億顆晶片；台灣 12/3 核定龍科三期`, source: `深度研討.pdf 第二章第 2 節 / TSMC 新聞稿、經濟日報` },
+  { metric: `波克夏海瑟威現金儲備`, value: `逾 3,500 億美元`, formula: `巴菲特 12/1 以 96 歲高齡辭世（市值約 1.2 兆美元）留存現金防線`, source: `深度研討.pdf 執行摘要、第二章第 3 節 / 波克夏官方新聞稿` },
+  { metric: `大師短、中、長期資產配置權重`, value: `現金 35%→20%→10%`, formula: `短期（35/25/25/15）、中期（20/20/25/35）、長期（10/15/20/55）加總均為 100%`, source: `深度研討.pdf 圖二、第四章` }
+];
+
+// ==================== 2. APP STATE & PERSISTENCE ====================
+
+let appState = {
+  perspective: `all`,
+  horizon: `short`,
+  capitalWan: 1000,
+  scenario: `base`,
+  checklist: {},
+  assetSortKey: `dayChg`,
+  assetSortDir: 1,
+  assetCategory: `all`,
+  assetSearch: ``,
+  auditSearch: ``
+};
+
+let chartInstances = {};
+
+function getCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+async function saveAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Graceful no-op in standalone preview
+  }
+}
+
+function restoreFromState(saved) {
+  if (!saved || typeof saved !== 'object') return;
+  if (saved.perspective) appState.perspective = saved.perspective;
+  if (saved.horizon && HORIZON_PLANS[saved.horizon]) appState.horizon = saved.horizon;
+  if (typeof saved.capitalWan === 'number' && saved.capitalWan >= 10) appState.capitalWan = saved.capitalWan;
+  if (saved.scenario && STRESS_SCENARIOS[saved.scenario]) appState.scenario = saved.scenario;
+  if (saved.checklist && typeof saved.checklist === 'object') appState.checklist = saved.checklist;
+  if (saved.assetCategory) appState.assetCategory = saved.assetCategory;
+  if (typeof saved.assetSearch === 'string') appState.assetSearch = saved.assetSearch;
+  if (typeof saved.auditSearch === 'string') appState.auditSearch = saved.auditSearch;
+}
+
+// ==================== 3. PERSPECTIVE SLICER (HOISTED FUNCTIONS) ====================
+
+function setPerspective(persp) {
+  appState.perspective = persp;
+  const buttons = document.querySelectorAll('.btn-filter');
+  buttons.forEach(function(btn) {
+    btn.setAttribute('aria-pressed', btn.dataset.perspective === persp ? 'true' : 'false');
+  });
+
+  const labels = {
+    all: `全市場跨資產總覽`,
+    macro: `總經就業與美國 5% 利率定價`,
+    ai_credit: `AI 會計治理與算力信用風險`,
+    crypto_pqc: `後量子密碼資安與加密資產清算`,
+    taiwan_semi: `台股籌碼壓力與實體半導體護城河`
+  };
+  const statusEl = document.getElementById('active-perspective-status');
+  if (statusEl) statusEl.textContent = `目前檢視：${labels[persp] || labels.all}`;
+
+  const cards = document.querySelectorAll('.figure-card');
+  cards.forEach(function(card) {
+    const cats = (card.dataset.category || '').split(' ');
+    if (persp === 'all') {
+      card.classList.remove('dimmed', 'highlighted');
+    } else if (cats.includes(persp)) {
+      card.classList.remove('dimmed');
+      card.classList.add('highlighted');
+    } else {
+      card.classList.add('dimmed');
+      card.classList.remove('highlighted');
+    }
+  });
+
+  const shortCards = document.querySelectorAll('.short-card');
+  shortCards.forEach(function(sc) {
+    const cats = (sc.dataset.category || '').split(' ');
+    if (persp === 'all' || cats.includes(persp)) {
+      sc.classList.remove('dimmed');
+    } else {
+      sc.classList.add('dimmed');
+    }
+  });
+
+  saveAppState();
+}
+
+// ==================== 4. ASSET TABLE SORT & FILTER ====================
+
+function filterAssetTable() {
+  const sel = document.getElementById('asset-cat-filter');
+  const inp = document.getElementById('asset-search');
+  if (sel) appState.assetCategory = sel.value;
+  if (inp) appState.assetSearch = inp.value;
+  renderAssetTable();
+  saveAppState();
+}
+
+function sortAssetTable(key) {
+  if (appState.assetSortKey === key) {
+    appState.assetSortDir *= -1;
+  } else {
+    appState.assetSortKey = key;
+    appState.assetSortDir = (key === 'name') ? 1 : -1;
+  }
+  renderAssetTable();
+}
+
+function renderAssetTable() {
+  const tbody = document.getElementById('asset-tbody');
+  if (!tbody) return;
+  const q = (appState.assetSearch || '').trim().toLowerCase();
+  const cat = appState.assetCategory || 'all';
+
+  let rows = ASSET_DATA.filter(function(item) {
+    const matchCat = (cat === 'all') || (item.cat === cat);
+    const matchText = !q || item.name.toLowerCase().includes(q) || item.note.toLowerCase().includes(q) || item.closeDisp.toLowerCase().includes(q);
+    return matchCat && matchText;
+  });
+
+  rows.sort(function(a, b) {
+    const k = appState.assetSortKey;
+    if (k === 'name') return a.name.localeCompare(b.name, 'zh-Hant') * appState.assetSortDir;
+    return (a[k] - b[k]) * appState.assetSortDir;
+  });
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: var(--space-lg); color: var(--on-surface-variant);">查無符合篩選條件之資產項目，請清除關鍵字或改選「全部資產」。</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(function(r) {
+    const dayCls = r.dayChg > 0 ? 'val-pos' : (r.dayChg < 0 ? 'val-neg' : '');
+    const wkCls = r.weekChg > 0 ? 'val-pos' : (r.weekChg < 0 ? 'val-neg' : '');
+    return `<tr>
+      <td><strong>${r.name}</strong></td>
+      <td class="num">${r.closeDisp}</td>
+      <td class="num ${dayCls}">${r.dayDisp}</td>
+      <td class="num ${wkCls}">${r.weekDisp}</td>
+      <td>${r.note}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ==================== 5. ALLOCATION CALCULATOR & CHECKLIST ====================
+
+function setHorizon(h) {
+  if (!HORIZON_PLANS[h]) return;
+  appState.horizon = h;
+  const btns = document.querySelectorAll('.horizon-tabs button');
+  btns.forEach(function(b) {
+    b.setAttribute('aria-pressed', b.dataset.horizon === h ? 'true' : 'false');
+  });
+  renderAllocation();
+  saveAppState();
+}
+
+function syncCapitalFromSlider(val) {
+  const num = parseFloat(val);
+  if (isNaN(num)) return;
+  appState.capitalWan = num;
+  const numInput = document.getElementById('input-capital');
+  if (numInput) numInput.value = num;
+  renderAllocation();
+  saveAppState();
+}
+
+function syncCapitalFromNumber(val) {
+  const num = parseFloat(val);
+  if (isNaN(num) || num < 0) return;
+  appState.capitalWan = num;
+  const slider = document.getElementById('slider-capital');
+  if (slider) slider.value = Math.min(10000, Math.max(100, num));
+  renderAllocation();
+  saveAppState();
+}
+
+function formatWan(amount) {
+  return `${Math.round(amount).toLocaleString('en-US')} 萬元`;
+}
+
+function renderAllocation() {
+  const plan = HORIZON_PLANS[appState.horizon] || HORIZON_PLANS.short;
+  const sumBox = document.getElementById('horizon-summary-box');
+  const rowsBox = document.getElementById('alloc-rows');
+  if (sumBox) {
+    sumBox.innerHTML = `<div style="font-weight:700; color:var(--primary); margin-bottom:var(--space-xs);">${plan.title}</div><div style="font-size:0.85rem; color:var(--on-surface);">${plan.desc}</div>`;
+  }
+  if (rowsBox) {
+    rowsBox.innerHTML = plan.items.map(function(item) {
+      const amt = (appState.capitalWan * item.pct) / 100;
+      return `<div class="alloc-row">
+        <div>
+          <div class="alloc-row-name">${item.name}</div>
+          <div class="alloc-row-desc">${item.detail}</div>
+        </div>
+        <div class="alloc-row-amt">
+          <div class="alloc-row-pct">${item.pct}.0%</div>
+          <div><strong>${formatWan(amt)}</strong></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  updateAllocationChart(plan);
+}
+
+function toggleChecklistItem(id, checked) {
+  appState.checklist[id] = checked;
+  renderChecklist();
+  saveAppState();
+}
+
+function resetChecklist(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `再點一次確認重設`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `重設檢核進度`;
+  appState.checklist = {};
+  renderChecklist();
+  saveAppState();
+}
+
+function renderChecklist() {
+  const container = document.getElementById('action-checklist');
+  const prog = document.getElementById('checklist-progress');
+  if (!container) return;
+
+  let doneCount = 0;
+  container.innerHTML = ACTION_CHECKLIST_ITEMS.map(function(item) {
+    const isDone = Boolean(appState.checklist[item.id]);
+    if (isDone) doneCount += 1;
+    return `<div class="checklist-item ${isDone ? 'done' : ''}">
+      <input type="checkbox" id="${item.id}" ${isDone ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}', this.checked)">
+      <label for="${item.id}">${item.text}</label>
+    </div>`;
+  }).join('');
+
+  if (prog) prog.textContent = `已完成 ${doneCount} / ${ACTION_CHECKLIST_ITEMS.length} 項`;
+}
+
+// ==================== 6. STRESS SCENARIO SIMULATOR ====================
+
+function setScenario(scKey) {
+  if (!STRESS_SCENARIOS[scKey]) return;
+  appState.scenario = scKey;
+  const btns = document.querySelectorAll('.scenario-btn');
+  btns.forEach(function(b) {
+    b.setAttribute('aria-pressed', b.dataset.scenario === scKey ? 'true' : 'false');
+  });
+  renderScenario();
+  saveAppState();
+}
+
+function renderScenario() {
+  const box = document.getElementById('scenario-output');
+  if (!box) return;
+  const sc = STRESS_SCENARIOS[appState.scenario] || STRESS_SCENARIOS.base;
+  box.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+      <h4 style="margin:0; font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size);">${sc.headline}</h4>
+      <span class="status-stamp ${sc.badgeClass}">${sc.badge}</span>
+    </div>
+    <p style="margin:0 0 var(--space-md); color:var(--on-surface-variant); max-width:85ch;">${sc.summary}</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:var(--space-sm);">
+      ${sc.signals.map(function(sig) {
+        return `<div style="background:var(--background); border:var(--hairline); padding:var(--space-sm) var(--space-md);">
+          <div style="font-family:var(--font-label); font-size:var(--label-size); font-weight:600; color:var(--on-surface-variant);">${sig.target}</div>
+          <div style="font-weight:700; margin:2px 0;">${sig.status}</div>
+          <div style="font-size:0.84rem; color:var(--on-surface-variant);">${sig.detail}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+// ==================== 7. AUDIT TRAIL TABLE & CSV EXPORT ====================
+
+function filterAuditTable() {
+  const inp = document.getElementById('audit-search');
+  if (inp) appState.auditSearch = inp.value;
+  renderAuditTable();
+  saveAppState();
+}
+
+function renderAuditTable() {
+  const tbody = document.getElementById('audit-tbody');
+  if (!tbody) return;
+  const q = (appState.auditSearch || '').trim().toLowerCase();
+  const rows = AUDIT_DATA.filter(function(r) {
+    return !q || r.metric.toLowerCase().includes(q) || r.value.toLowerCase().includes(q) || r.formula.toLowerCase().includes(q) || r.source.toLowerCase().includes(q);
+  });
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:var(--space-lg); color:var(--on-surface-variant);">查無符合關鍵字之審計資料。</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(function(r) {
+    return `<tr>
+      <td><strong>${r.metric}</strong></td>
+      <td class="num"><strong>${r.value}</strong></td>
+      <td>${r.formula}</td>
+      <td style="color:var(--on-surface-variant); font-size:0.85rem;">${r.source}</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportAuditCsv() {
+  const headers = [`指標名稱`, `原始或推算數值`, `計算公式與定義`, `來源文獻與出處`];
+  const lines = [headers.join(',')];
+  AUDIT_DATA.forEach(function(r) {
+    const esc = function(s) { return `"${String(s).replace(/"/g, '""')}"`; };
+    lines.push([esc(r.metric), esc(r.value), esc(r.formula), esc(r.source)].join(','));
+  });
+  const csvContent = `\uFEFF${lines.join('\n')}`;
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: 'text/csv',
+      encoding: 'UTF-8',
+      filename: 'global_market_audit_trail_20261205.csv'
+    });
+    return;
+  }
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'global_market_audit_trail_20261205.csv';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+// ==================== 8. CHART.JS VISUALIZATIONS (NO INLINE HEX) ====================
+
+function initCharts() {
+  if (typeof Chart === 'undefined') return;
+  const cNavy = getCssToken('--data-1');
+  const cBrass = getCssToken('--data-2');
+  const cGreen = getCssToken('--data-3');
+  const cSlate = getCssToken('--data-4');
+  const cError = getCssToken('--error');
+  const cContext = getCssToken('--data-context');
+  const cGrid = getCssToken('--outline-variant');
+  const cText = getCssToken('--on-surface-variant');
+  const cInk = getCssToken('--on-surface');
+  const fontBody = getCssToken('--font-body');
+  const fontLabel = getCssToken('--font-label');
+
+  Chart.defaults.font.family = fontBody;
+  Chart.defaults.color = cText;
+
+  // Chart A: Macro Nonfarm Payrolls & Revisions (in thousands)
+  const ctxMacro = document.getElementById('chart-macro');
+  if (ctxMacro) {
+    chartInstances.macro = new Chart(ctxMacro, {
+      type: 'bar',
+      data: {
+        labels: [`11月市場預期`, `11月實際非農`, `預期落差缺口`, `9–10月合計下修`],
+        datasets: [{
+          label: `就業人數變動（千人）`,
+          data: [90, -6, -96, -78],
+          backgroundColor: [cNavy, cError, cBrass, cSlate],
+          borderRadius: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) { return `${ctx.parsed.y > 0 ? '+' : ''}${ctx.parsed.y} 千人`; }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: fontLabel, size: 11 } } },
+          y: {
+            grid: { color: cGrid },
+            ticks: {
+              font: { family: fontLabel, size: 11 },
+              callback: function(v) { return `${v > 0 ? '+' : ''}${v}K`; }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart B: Credit Spread Ladder (US 10Y vs Oracle Bonds)
+  const ctxCredit = document.getElementById('chart-credit');
+  if (ctxCredit) {
+    chartInstances.credit = new Chart(ctxCredit, {
+      type: 'bar',
+      data: {
+        labels: [`美國 2 年期公債`, `美國 10 年期公債`, `甲骨文 2031 債`, `甲骨文 2050 債`, `甲骨文 2036 債`],
+        datasets: [{
+          label: `殖利率 (%)`,
+          data: [4.80, 5.02, 8.47, 8.73, 8.91],
+          backgroundColor: [cContext, cNavy, cBrass, cError, cError],
+          borderRadius: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const diff = ctx.parsed.y - 5.02;
+                const spreadNote = ctx.dataIndex >= 2 ? `（對 10Y 利差 +${Math.round(diff * 100)} bps）` : ``;
+                return `${ctx.parsed.y.toFixed(2)}%${spreadNote}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: fontLabel, size: 11 } } },
+          y: {
+            beginAtZero: true,
+            max: 10,
+            grid: { color: cGrid },
+            ticks: {
+              font: { family: fontLabel, size: 11 },
+              callback: function(v) { return `${v}%`; }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart C: Cross-Asset Divergence (12/4 Daily Return %)
+  const ctxDiv = document.getElementById('chart-divergence');
+  if (ctxDiv) {
+    const labelsDiv = [
+      `PQC 資安三強均值`, `Anthropic`, `黃金 (週四高)`,
+      `道瓊工業`, `標普 500`, `那斯達克`, `台股加權`,
+      `費城半導體`, `輝達 (NVDA)`, `甲骨文 (ORCL)`,
+      `Coinbase`, `算力租賃均值`, `比特幣 (BTC)`, `Strategy`
+    ];
+    const dataDiv = [14.0, 4.1, 1.99, -0.77, -1.47, -2.37, -2.57, -6.40, -7.81, -9.44, -9.9, -11.5, -12.4, -15.5];
+    const colorsDiv = dataDiv.map(function(v) { return v >= 0 ? cGreen : (v > -5 ? cBrass : cError); });
+
+    chartInstances.divergence = new Chart(ctxDiv, {
+      type: 'bar',
+      data: {
+        labels: labelsDiv,
+        datasets: [{
+          label: `單日漲跌幅 (%)`,
+          data: dataDiv,
+          backgroundColor: colorsDiv,
+          borderRadius: 2
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) { return `${ctx.parsed.x > 0 ? '+' : ''}${ctx.parsed.x}%`; }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: cGrid },
+            ticks: {
+              font: { family: fontLabel, size: 11 },
+              callback: function(v) { return `${v}%`; }
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { family: fontBody, size: 11 }, color: cInk }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart D: Taiwan Market Pressure Levels
+  const ctxTw = document.getElementById('chart-taiwan');
+  if (ctxTw) {
+    chartInstances.taiwan = new Chart(ctxTw, {
+      type: 'bar',
+      data: {
+        labels: [`前週五收盤 (推算)`, `外資期貨空單成本線`, `12/4 台指期推算 (逆價差273)`, `12/4 台股加權收盤`, `12/3 週四盤中高點`],
+        datasets: [{
+          label: `點位 (TAIEX)`,
+          data: [39308.08, 40012.00, 40690.00, 40963.46, 42043.09],
+          backgroundColor: [cContext, cError, cBrass, cNavy, cGreen],
+          borderRadius: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) { return `${ctx.parsed.y.toLocaleString('en-US')} 點`; }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: fontBody, size: 11 } } },
+          y: {
+            min: 38500,
+            max: 42500,
+            grid: { color: cGrid },
+            ticks: { font: { family: fontLabel, size: 11 } }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart E: WSTS Semiconductor Forecast ($ Trillion)
+  const ctxWsts = document.getElementById('chart-wsts');
+  if (ctxWsts) {
+    chartInstances.wsts = new Chart(ctxWsts, {
+      type: 'bar',
+      data: {
+        labels: [`2026 年預估 (上修 +126.6%)`, `2027 年預估 (首破 2 兆)`],
+        datasets: [
+          {
+            label: `記憶體產值（兆美元）`,
+            data: [1.023, null],
+            backgroundColor: cBrass,
+            borderRadius: 2
+          },
+          {
+            label: `非記憶體 / 整體擴張產值（兆美元）`,
+            data: [0.780, 2.599],
+            backgroundColor: [cNavy, cGreen],
+            borderRadius: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { family: fontBody, size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                if (ctx.parsed.y === null) return '';
+                return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} 兆美元`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            max: 2.8,
+            grid: { color: cGrid },
+            ticks: {
+              font: { family: fontLabel, size: 11 },
+              callback: function(v) { return `$${v}T`; }
+            }
+          }
+        }
+      }
+    });
+  }
+}
+
+function updateAllocationChart(plan) {
+  if (typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('chart-allocation');
+  if (!canvas) return;
+  const cNavy = getCssToken('--data-1');
+  const cBrass = getCssToken('--data-2');
+  const cGreen = getCssToken('--data-3');
+  const cSlate = getCssToken('--data-4');
+
+  const labels = plan.items.map(function(i) { return i.name; });
+  const data = plan.items.map(function(i) { return i.pct; });
+
+  if (chartInstances.allocation) {
+    chartInstances.allocation.data.labels = labels;
+    chartInstances.allocation.data.datasets[0].data = data;
+    chartInstances.allocation.update();
+    return;
+  }
+
+  chartInstances.allocation = new Chart(canvas, {
+    type: 'doughnut',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: data,
+        backgroundColor: [cNavy, cBrass, cGreen, cSlate],
+        borderColor: getCssToken('--surface-container-low'),
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '58%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 12, font: { size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              const amt = (appState.capitalWan * ctx.parsed) / 100;
+              return `${ctx.label}: ${ctx.parsed}% (${formatWan(amt)})`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// ==================== 9. INITIALIZATION ====================
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      restoreFromState(saved);
+    }
+  } catch (err) {
+    // Proceed with default state
+  }
+
+  // Sync DOM input controls with state
+  const selAsset = document.getElementById('asset-cat-filter');
+  if (selAsset) selAsset.value = appState.assetCategory;
+  const inpAsset = document.getElementById('asset-search');
+  if (inpAsset) inpAsset.value = appState.assetSearch;
+  const inpAudit = document.getElementById('audit-search');
+  if (inpAudit) inpAudit.value = appState.auditSearch;
+  const sliderCap = document.getElementById('slider-capital');
+  if (sliderCap) sliderCap.value = Math.min(10000, Math.max(100, appState.capitalWan));
+  const numCap = document.getElementById('input-capital');
+  if (numCap) numCap.value = appState.capitalWan;
+
+  initCharts();
+  setPerspective(appState.perspective);
+  setHorizon(appState.horizon);
+  setScenario(appState.scenario);
+  renderAssetTable();
+  renderChecklist();
+  renderAuditTable();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
