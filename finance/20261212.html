@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/12/12 全球市場衝擊財經戰情室 | 機構級研究報告</title>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0B1120',
+              900: '#111827',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            gold: '#F59E0B',
+            emeraldUp: '#10B981',
+            crimsonDown: '#EF4444',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #F1F5F9;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* 沉浸寬屏模式 (當 iframe 限制 Fullscreen API 時啟用) */
+    body.immersive-mode main {
+      max-width: 100% !important;
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+
+    /* 滑桿樣式 */
+    input[type="range"] {
+      accent-color: #F59E0B;
+    }
+
+    /* 隱藏列印/PDF 專用容器 (維持可渲染狀態供 html2pdf 擷取) */
+    #pdf-render-staging {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      width: 794px; /* A4 寬度約 794px at 96dpi */
+      background: #ffffff;
+      color: #111827;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .pdf-doc {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      padding: 28px 34px;
+      line-height: 1.65;
+      font-size: 12.5px;
+    }
+    .pdf-doc h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .pdf-doc h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      border-left: 4px solid #f59e0b;
+      padding-left: 8px;
+    }
+    .pdf-doc h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+    .pdf-doc p, .pdf-doc li {
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    .pdf-doc ul {
+      padding-left: 18px;
+      list-style-type: disc;
+      margin-bottom: 8px;
+    }
+    .pdf-doc table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 11px;
+    }
+    .pdf-doc th, .pdf-doc td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .pdf-doc th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ==================== 頂部導覽列 (手機極簡 / 桌面完整) ==================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#0B1120]/85 backdrop-blur-md">
+    <div class="mx-auto flex h-12 md:h-16 max-w-7xl items-center justify-between px-3 sm:px-6">
+      <!-- 品牌標題 -->
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="flex h-7 w-7 md:h-8 md:w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xs md:text-sm shadow-lg shadow-amber-500/20">
+          FIN
+        </span>
+        <div class="truncate">
+          <span class="block text-sm md:text-base font-bold tracking-tight text-white truncate">
+            全球財經戰情室
+          </span>
+          <span class="hidden md:block text-[11px] text-slate-400">
+            2026/12/12 機構級雙報告整合終端
+          </span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結與工具 -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#module-overview" class="rounded-lg px-3 py-2 text-xs lg:text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-amber-400 transition">市場矩陣</a>
+        <a href="#module-shocks" class="rounded-lg px-3 py-2 text-xs lg:text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-amber-400 transition">四大衝擊</a>
+        <a href="#module-strategy" class="rounded-lg px-3 py-2 text-xs lg:text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-amber-400 transition">雙大師策略</a>
+        <a href="#module-timeline" class="rounded-lg px-3 py-2 text-xs lg:text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-amber-400 transition">下週紅綠燈</a>
+        <a href="#module-downloads" class="rounded-lg px-3 py-2 text-xs lg:text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-amber-400 transition">PDF 下載</a>
+
+        <div class="h-5 w-px bg-slate-700 mx-1"></div>
+
+        <!-- 桌面版 PDF 下拉選單 -->
+        <div class="relative" id="desktop-pdf-dropdown-wrap">
+          <button id="desktop-pdf-btn" type="button" class="flex items-center gap-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 px-3 py-1.5 text-xs lg:text-sm font-semibold text-amber-400 hover:bg-amber-500/25 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>下載 PDF</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="desktop-pdf-menu" class="hidden absolute right-0 mt-2 w-80 rounded-xl border border-slate-700 bg-[#111827] p-2 shadow-2xl shadow-black/60">
+            <button type="button" onclick="downloadReportPDF('report1'); closeDesktopPdfMenu();" class="w-full text-left rounded-lg p-2.5 hover:bg-slate-800 transition flex items-start gap-2.5">
+              <span class="mt-0.5 rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-400">PDF</span>
+              <div>
+                <div class="text-xs font-semibold text-white">本周全球市場衝擊型財經新聞深入研究報告</div>
+                <div class="text-[11px] text-slate-400">20261212 • 市場矩陣、四大事件與下週指標</div>
+              </div>
+            </button>
+            <button type="button" onclick="downloadReportPDF('report2'); closeDesktopPdfMenu();" class="w-full text-left rounded-lg p-2.5 hover:bg-slate-800 transition flex items-start gap-2.5 mt-1">
+              <span class="mt-0.5 rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-400">PDF</span>
+              <div>
+                <div class="text-xs font-semibold text-white">每日財經重點新聞研討</div>
+                <div class="text-[11px] text-slate-400">20261212 • 市場矛盾、巴菲特 vs. 避險基金策略</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 桌面版全螢幕切換按鈕 -->
+        <button id="fullscreen-btn-desktop" type="button" onclick="toggleFullscreen()" title="切換全螢幕" class="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs lg:text-sm font-medium text-slate-200 hover:border-amber-500/50 hover:text-amber-400 transition">
+          <svg class="fs-icon-enter w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          <svg class="fs-icon-exit hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4m0 5H4m5 0L3 3m12 6h5m-5 0V4m0 5l6-6M9 15H4m5 0v5m0-5l-6 6m12-6v5m0-5h5m-5 0l6 6"/></svg>
+          <span class="fs-label">全螢幕</span>
+        </button>
+      </nav>
+
+      <!-- 手機版極簡按鈕區 (僅全螢幕圖示鈕 + 漢堡選單鈕) -->
+      <div class="flex md:hidden items-center gap-1.5">
+        <button id="fullscreen-btn-mobile" type="button" onclick="toggleFullscreen()" aria-label="切換全螢幕" class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/70 text-slate-200 active:scale-95 transition">
+          <svg class="fs-icon-enter w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          <svg class="fs-icon-exit hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4m0 5H4m5 0L3 3m12 6h5m-5 0V4m0 5l6-6M9 15H4m5 0v5m0-5l-6 6m12-6v5m0-5h5m-5 0l6 6"/></svg>
+        </button>
+        <button id="hamburger-btn" type="button" onclick="openMobileDrawer()" aria-label="開啟選單" class="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-500/40 bg-amber-500/15 text-amber-400 active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 手機版側邊滑出抽屜 (Slide-over Drawer) ==================== -->
+  <div id="mobile-drawer-overlay" onclick="closeMobileDrawer()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[85vw] translate-x-full transform border-l border-slate-800 bg-[#0F172A] shadow-2xl transition-transform duration-300 ease-out flex flex-col">
+    <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3.5">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+        <span class="text-sm font-bold text-white">戰情室導覽選單</span>
+      </div>
+      <button type="button" onclick="closeMobileDrawer()" aria-label="關閉選單" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-5">
+      <!-- 章節導覽 -->
+      <div>
+        <div class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">快速跳轉章節</div>
+        <div class="space-y-1">
+          <a href="#module-overview" onclick="closeMobileDrawer()" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition">
+            <span class="text-amber-400">01</span> 總覽儀表板與市場矩陣
+          </a>
+          <a href="#module-shocks" onclick="closeMobileDrawer()" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition">
+            <span class="text-amber-400">02</span> 本週四大衝擊事件拆解
+          </a>
+          <a href="#module-strategy" onclick="closeMobileDrawer()" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition">
+            <span class="text-amber-400">03</span> 巴菲特 vs. 避險基金策略
+          </a>
+          <a href="#module-timeline" onclick="closeMobileDrawer()" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition">
+            <span class="text-amber-400">04</span> 下週時間軸與紅綠燈
+          </a>
+          <a href="#module-downloads" onclick="closeMobileDrawer()" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400 transition">
+            <span class="text-amber-400">05</span> 原始報告 PDF 下載中心
+          </a>
+        </div>
+      </div>
+
+      <!-- PDF 下載專區 -->
+      <div class="border-t border-slate-800 pt-4">
+        <div class="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-amber-400">原始 PDF 報告下載</div>
+        <div class="space-y-2">
+          <button type="button" onclick="closeMobileDrawer(); downloadReportPDF('report1');" class="w-full flex items-center gap-2.5 rounded-xl border border-slate-700 bg-slate-800/80 p-3 text-left hover:border-amber-500/50 transition">
+            <span class="shrink-0 rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-400">PDF</span>
+            <span class="text-xs font-medium text-slate-100 leading-snug">20261212 本周全球市場衝擊型財經新聞深入研究報告</span>
+          </button>
+          <button type="button" onclick="closeMobileDrawer(); downloadReportPDF('report2');" class="w-full flex items-center gap-2.5 rounded-xl border border-slate-700 bg-slate-800/80 p-3 text-left hover:border-amber-500/50 transition">
+            <span class="shrink-0 rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-400">PDF</span>
+            <span class="text-xs font-medium text-slate-100 leading-snug">20261212每日財經重點新聞研討</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 全螢幕切換 -->
+      <div class="border-t border-slate-800 pt-4">
+        <button type="button" onclick="closeMobileDrawer(); toggleFullscreen();" class="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500/15 border border-amber-500/40 px-4 py-2.5 text-sm font-semibold text-amber-400 hover:bg-amber-500/25 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          <span class="fs-label">進入全螢幕模式</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 主內容區域 ==================== -->
+  <main id="top" class="mx-auto max-w-7xl px-3 sm:px-6 py-5 md:py-8 space-y-10 md:space-y-14 transition-all duration-300">
+
+    <!-- Hero 戰情摘要橫幅 + 快速下載列 -->
+    <section class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-[#111827] via-[#131E35] to-[#0B1120] p-5 sm:p-7 shadow-2xl">
+      <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-red-500/10 blur-3xl"></div>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400">
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+            涵蓋期間：2026/12/05 – 2026/12/12 • 雙報告完整整合
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-snug">
+            鷹派央行 × AI 融資警訊：全球市場雙重壓力測試戰情室
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            聯準會 12/9 一致升息 1 碼並預告 2027 年再升兩碼，疊加 Nscale 暫停 Anthropic 450 億美元資料中心工程，引爆道瓊週四狂瀉 1,586 點與台股週五崩跌 2,065 點的連鎖拋售；所幸中東停火預期壓垮布蘭特原油 8.25%，暫時緩和通膨恐慌。
+          </p>
+        </div>
+
+        <!-- 頂部快速下載與預覽按鈕 -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+          <button type="button" onclick="downloadReportPDF('report1')" class="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-400 active:scale-[0.98] transition shadow-lg shadow-amber-500/20">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>下載報告一：衝擊型新聞深入研究 (PDF)</span>
+          </button>
+          <button type="button" onclick="downloadReportPDF('report2')" class="flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 hover:border-amber-500/50 hover:text-amber-300 active:scale-[0.98] transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>下載報告二：每日財經重點研討 (PDF)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 語音導讀播放切換列 ==================== -->
+    <section id="audio-guide" aria-label="語音導讀" class="rounded-2xl border border-amber-500/30 bg-[#111827] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold text-white">🎧 語音導讀</h2>
+        <span id="audio-guide-status" role="status" class="text-xs text-slate-400">請選擇要收聽的導讀</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" data-audio="0" aria-pressed="false" class="audio-guide-btn flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800/80 p-3 text-left text-slate-100 hover:border-amber-500/60 transition">
+          <span class="audio-guide-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-sm text-slate-950">▶</span>
+          <span>
+            <span class="block text-xs sm:text-sm font-bold">導讀一：全球市場衝擊型財經新聞</span>
+            <span class="block text-[11px] text-slate-400">片長 5:40</span>
+          </span>
+        </button>
+        <button type="button" data-audio="1" aria-pressed="false" class="audio-guide-btn flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800/80 p-3 text-left text-slate-100 hover:border-amber-500/60 transition">
+          <span class="audio-guide-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-sm text-slate-950">▶</span>
+          <span>
+            <span class="block text-xs sm:text-sm font-bold">導讀二：每日財經重點新聞研討</span>
+            <span class="block text-[11px] text-slate-400">片長 4:00</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 音檔請與本網頁放在同一資料夾 -->
+      <audio id="audio-guide-player" controls preload="none" class="w-full"></audio>
+      <label id="audio-guide-picker" class="hidden text-xs text-amber-300 space-y-1">
+        <span class="block">找不到音檔時，可在此手動選取：</span>
+        <input type="file" accept="audio/*,.wav" class="block w-full text-slate-300" />
+      </label>
+    </section>
+
+    <!-- ==================== 模組一：總覽儀表板與市場表現矩陣 ==================== -->
+    <section id="module-overview" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Module 01</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">總覽儀表板與全球市場表現矩陣</h2>
+        </div>
+        <span class="text-xs text-slate-400">收盤基準：2026 年 12 月 11 日（週五）</span>
+      </div>
+
+      <!-- 核心指標快報卡片 (6 張) -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-3.5 hover:border-amber-500/40 transition">
+          <div class="text-[11px] text-slate-400 font-medium">聯準會基準利率</div>
+          <div class="mt-1 text-lg sm:text-xl font-extrabold text-amber-400">4.00-4.25%</div>
+          <div class="mt-1 text-[11px] text-red-400 font-medium">12:0 升息 1 碼</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-3.5 hover:border-red-500/40 transition">
+          <div class="text-[11px] text-slate-400 font-medium">台股加權 (TAIEX)</div>
+          <div class="mt-1 text-lg sm:text-xl font-extrabold text-red-400">-2,065.73</div>
+          <div class="mt-1 text-[11px] text-red-400 font-medium">週五 -5.31% / 週 -10.13%</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-3.5 hover:border-amber-500/40 transition">
+          <div class="text-[11px] text-slate-400 font-medium">美國10年期公債殖利率</div>
+          <div class="mt-1 text-lg sm:text-xl font-extrabold text-amber-300">4.88-4.93%</div>
+          <div class="mt-1 text-[11px] text-slate-300 font-medium">收約 4.90% (逼近 5%)</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-3.5 hover:border-emerald-500/40 transition">
+          <div class="text-[11px] text-slate-400 font-medium">布蘭特原油 (Brent)</div>
+          <div class="mt-1 text-lg sm:text-xl font-extrabold text-emerald-400">$82.74</div>
+          <div class="mt-1 text-[11px] text-emerald-400 font-medium">週五暴跌 -8.25%</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-3.5 hover:border-red-500/40 transition">
+          <div class="text-[11px] text-slate-400 font-medium">VIX 恐慌指數</div>
+          <div class="mt-1 text-lg sm:text-xl font-extrabold text-red-400">23.25</div>
+          <div class="mt-1 text-[11px] text-amber-400 font-medium">處於警戒區 (&gt;20)</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-3.5 hover:border-amber-500/40 transition">
+          <div class="text-[11px] text-slate-400 font-medium">CBOE Put/Call Ratio</div>
+          <div class="mt-1 text-lg sm:text-xl font-extrabold text-amber-400">1.25</div>
+          <div class="mt-1 text-[11px] text-slate-300 font-medium">高於前日 1.02 (避險)</div>
+        </div>
+      </div>
+
+      <!-- 互動圖表區 (Chart.js) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 圖表 1：全球主要指數與資產漲跌幅 -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">全球主要指數與資產漲跌幅 (%)</h3>
+              <p class="text-xs text-slate-400">可切換「單週累計表現」或「12/11 週五單日變動」視角</p>
+            </div>
+            <div class="inline-flex rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-xs">
+              <button id="chart-mode-weekly" type="button" onclick="setMarketChartMode('weekly')" class="rounded-md bg-amber-500 px-3 py-1 font-bold text-slate-950 transition">單週漲跌幅</button>
+              <button id="chart-mode-friday" type="button" onclick="setMarketChartMode('friday')" class="rounded-md px-3 py-1 font-medium text-slate-300 hover:text-white transition">週五單日</button>
+            </div>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="marketPerformanceChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 圖表 2：2027 年聯準會點陣圖官員預期分佈 -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5 flex flex-col">
+          <div class="mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-white">2027 年聯準會點陣圖官員預期分佈</h3>
+            <p class="text-xs text-slate-400">18 位官員中有 17 位預估 2027 年再升息 2 至 3 碼（中位數 4.6%）</p>
+          </div>
+          <div class="relative h-56 sm:h-64 w-full flex-1">
+            <canvas id="fedDotPlotChart"></canvas>
+          </div>
+          <div class="mt-3 rounded-lg bg-slate-800/60 p-2.5 text-[11px] text-slate-300">
+            <span class="font-semibold text-amber-400">鷹派訊號：</span>聲明明確將「AI 相關需求」列為實質通膨風險來源，2027 核心 PCE 上修至 2.7%。
+          </div>
+        </div>
+      </div>
+
+      <!-- 全球主要市場與資產表現矩陣表 -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <h3 class="text-sm sm:text-base font-bold text-white">全球主要市場與資產本週表現矩陣</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 分類篩選 -->
+            <div class="flex flex-wrap gap-1.5" id="matrix-filters">
+              <button type="button" onclick="filterMatrix('all')" data-cat="all" class="matrix-filter-btn rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-slate-950">全部</button>
+              <button type="button" onclick="filterMatrix('us')" data-cat="us" class="matrix-filter-btn rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700">美股</button>
+              <button type="button" onclick="filterMatrix('tw')" data-cat="tw" class="matrix-filter-btn rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700">台股</button>
+              <button type="button" onclick="filterMatrix('macro')" data-cat="macro" class="matrix-filter-btn rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700">債券/商品/加密</button>
+            </div>
+            <!-- 搜尋框 -->
+            <input id="matrix-search" type="text" oninput="renderMatrixTable()" placeholder="搜尋資產或關鍵字..." class="w-full sm:w-44 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-2.5 px-3">資產類別 / 關鍵指數</th>
+                <th class="py-2.5 px-3">本週收盤價位 (12/11)</th>
+                <th class="py-2.5 px-3">單週 / 週五關鍵變動</th>
+                <th class="py-2.5 px-3">核心驅動背景與結構特徵</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+              <!-- 由 JS 動態渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組二：本週四大衝擊事件與市場矛盾拆解 ==================== -->
+    <section id="module-shocks" class="scroll-mt-20 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Module 02</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">本週四大衝擊事件與市場矛盾拆解</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">整合兩份報告深度剖析「高利率重啟 × AI 實體瓶頸 × 地緣降溫 × 台股籌碼震盪」</p>
+      </div>
+
+      <!-- 互動頁籤按鈕 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="shock-tabs">
+        <button type="button" onclick="selectShockTab(0)" data-tab="0" class="shock-tab-btn rounded-xl border border-amber-500 bg-amber-500/15 p-3 text-left transition">
+          <div class="text-[11px] font-bold text-amber-400">事件 01</div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-0.5">聯準會鷹派升息與利率重估</div>
+        </button>
+        <button type="button" onclick="selectShockTab(1)" data-tab="1" class="shock-tab-btn rounded-xl border border-slate-800 bg-[#111827] p-3 text-left hover:border-slate-700 transition">
+          <div class="text-[11px] font-bold text-slate-400">事件 02</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5">AI 基建融資裂痕與實體瓶頸</div>
+        </button>
+        <button type="button" onclick="selectShockTab(2)" data-tab="2" class="shock-tab-btn rounded-xl border border-slate-800 bg-[#111827] p-3 text-left hover:border-slate-700 transition">
+          <div class="text-[11px] font-bold text-slate-400">事件 03</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5">中東停火油價急挫與 23H 交易</div>
+        </button>
+        <button type="button" onclick="selectShockTab(3)" data-tab="3" class="shock-tab-btn rounded-xl border border-slate-800 bg-[#111827] p-3 text-left hover:border-slate-700 transition">
+          <div class="text-[11px] font-bold text-slate-400">事件 04</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5">台股黑色星期五與穩市政策</div>
+        </button>
+      </div>
+
+      <!-- 頁籤內容展示卡片 -->
+      <div id="shock-tab-content" class="rounded-2xl border border-slate-800 bg-[#111827] p-5 sm:p-6 shadow-xl">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 模組三：雙大師防禦與對沖策略 ==================== -->
+    <section id="module-strategy" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Module 03</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">雙大師防禦與對沖策略：巴菲特 vs. 避險基金</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">在高利率與高波動環境下，結合價值投資防禦與避險基金汰弱邏輯</p>
+      </div>
+
+      <!-- 雙視角卡片 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 巴菲特價值投資視角 -->
+        <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-[#162033] to-[#111827] p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-400">價值投資防禦框架</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1">華倫・巴菲特 (Warren Buffett) 視角</h3>
+            </div>
+            <span class="text-2xl">🛡️</span>
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-amber-400 block mb-0.5">1.「利率是資產價格的地心引力」— 重估估值基準</strong>
+              美國 10 年債殖利率 4.90%、0-3 個月期國庫券逼近 4.7%，優先淘汰高負債、負現金流純題材股，聚焦寬廣經濟護城河與充沛自由現金流企業。
+            </li>
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-amber-400 block mb-0.5">2.「退潮時才知道誰沒穿褲子」— 檢視 AI 供應鏈體質</strong>
+              主計總處預估台灣 2027 年 GDP 成長將自 2026 年的 13.28% 放緩至 6.5%。嚴格檢視應收帳款品質、客戶集中度與合規風險，勿憑訂單傳聞追價。
+            </li>
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-amber-400 block mb-0.5">3.「別人恐懼時我貪婪」兩前提：現金 × 安全邊際</strong>
+              VIX 處於 23.25 警戒區、SPY 日 RSI 降至 36.79。不於半山腰打光子彈，資金停泊超短期美債領息，待龍頭股價格遠低於內在價值再分批承接。
+            </li>
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-amber-400 block mb-0.5">4. 嚴守「能力圈原則 (Circle of Competence)」</strong>
+              面對東南亞遠端算力出口管制與輝達內控審查等難以預測變數，轉向定價能力強、受政治干擾較小的內需防禦或核心基礎設施資產。
+            </li>
+          </ul>
+        </div>
+
+        <!-- 避險基金做空與對沖視角 -->
+        <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-[#13252A] to-[#111827] p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-400">風險控管與汰弱留強</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1">華爾街避險基金 (Hedge Funds) 視角</h3>
+            </div>
+            <span class="text-2xl">⚖️</span>
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-emerald-400 block mb-0.5">1. 不看「貴不貴」，只看「催化劑與敘事反轉」</strong>
+              聯準會鷹派點陣圖 + 輝達 10-Q 證實夥伴融資與電力瓶頸，構成教科書等級「敘事反轉催化劑」。應果斷減碼基本面惡化持股，切忌盲目攤平。
+            </li>
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-emerald-400 block mb-0.5">2. 多空配對交易 (Long Quality / Short Junk)</strong>
+              週五費半強彈 +4.24% 證明「裸空大盤」極易遭軋空。一般投資人應轉化為「換股操作」：趁反彈賣出高槓桿二三線弱勢股，集中資金至核心龍頭。
+            </li>
+            <li class="rounded-xl bg-slate-900/60 p-3 border border-slate-800/80">
+              <strong class="text-emerald-400 block mb-0.5">3. 尾部風險對沖與嚴格部位控管</strong>
+              CBOE Put/Call Ratio 升至 1.25 顯示法人積極買進賣權避險。一般投資人最佳對沖即保留 <span class="text-white font-semibold">30%-50% 現金/超短債 ETF</span>、搭配 <span class="text-white font-semibold">5%-15% 黃金/商品</span>，且<span class="text-red-400 font-semibold">絕對不開融資槓桿</span>。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 對照表 -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-3">巴菲特 vs. 避險基金應對框架對照表</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                <th class="py-2.5 px-3 w-28">思考維度</th>
+                <th class="py-2.5 px-3 text-amber-400">巴菲特價值投資理論（防禦與逢低佈局）</th>
+                <th class="py-2.5 px-3 text-emerald-400">避險基金做空與對沖理論（風控與汰弱）</th>
+                <th class="py-2.5 px-3 text-sky-400">一般投資人實戰轉化</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-slate-300">
+              <tr>
+                <td class="py-3 px-3 font-bold text-white">核心出發點</td>
+                <td class="py-3 px-3">利率為地心引力，尋找具護城河與現金流的低估資產</td>
+                <td class="py-3 px-3">尋找敘事反轉催化劑，避開高槓桿與基本面惡化標的</td>
+                <td class="py-3 px-3">檢視持股的自由現金流與負債比，遠離純題材股</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-white">面對市場暴跌</td>
+                <td class="py-3 px-3">預留短債/現金，待安全邊際浮現後分批承接</td>
+                <td class="py-3 px-3">不盲目抄底也不裸空，透過多空配對降低市場貝他風險</td>
+                <td class="py-3 px-3">拒絕融資抄底，利用反彈把弱勢股換成龍頭或短債</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-white">工具與保險</td>
+                <td class="py-3 px-3">高流動性美國短期國庫券（領取高息等待機會）</td>
+                <td class="py-3 px-3">指數賣權（Put/Call Ratio 升至 1.25）、期貨避險</td>
+                <td class="py-3 px-3">提高類現金與短債比重至 30%-50%，配置 5%-15% 避險資產</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-white">最大忌諱</td>
+                <td class="py-3 px-3">在不懂的風險（能力圈外）中因恐慌或貪婪重壓</td>
+                <td class="py-3 px-3">缺乏催化劑就逆勢做空，或在反彈中被軋空斷頭</td>
+                <td class="py-3 px-3">槓桿開太滿、在多空劇烈雙巴盤中頻繁追高殺低</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 互動工具：防禦型資產配置檢核計算機 -->
+      <div class="rounded-2xl border border-amber-500/30 bg-[#111827] p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-400">互動檢核工具</span>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1">防禦型資產配置檢核計算機</h3>
+            <p class="text-xs text-slate-400">依據報告建議標準（短債/現金 30-50%、黃金避險 5-15%、零融資）即時評估您的防禦評分</p>
+          </div>
+          <button type="button" onclick="resetPortfolioPreset()" class="self-start sm:self-auto rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-500/50 hover:text-amber-400 transition">
+            套用報告建議配置
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 左側滑桿控制區 -->
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1">
+                <span class="font-medium text-sky-400">現金與超短債 ETF (如 SGOV)</span>
+                <span class="font-bold text-white"><span id="val-cash">40</span>%</span>
+              </div>
+              <input id="slider-cash" type="range" min="0" max="100" value="40" oninput="updatePortfolio()" class="w-full cursor-pointer" />
+              <div class="text-[11px] text-slate-400">建議區間：30% – 50%</div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1">
+                <span class="font-medium text-amber-400">黃金 / 商品避險部位</span>
+                <span class="font-bold text-white"><span id="val-gold">10</span>%</span>
+              </div>
+              <input id="slider-gold" type="range" min="0" max="50" value="10" oninput="updatePortfolio()" class="w-full cursor-pointer" />
+              <div class="text-[11px] text-slate-400">建議區間：5% – 15%</div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1">
+                <span class="font-medium text-emerald-400">具護城河核心龍頭股 (高現金流)</span>
+                <span class="font-bold text-white"><span id="val-core">45</span>%</span>
+              </div>
+              <input id="slider-core" type="range" min="0" max="100" value="45" oninput="updatePortfolio()" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1">
+                <span class="font-medium text-red-400">高槓桿 / 純題材邊緣股</span>
+                <span class="font-bold text-white"><span id="val-spec">5</span>%</span>
+              </div>
+              <input id="slider-spec" type="range" min="0" max="100" value="5" oninput="updatePortfolio()" class="w-full cursor-pointer" />
+            </div>
+
+            <label class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3 cursor-pointer">
+              <input id="check-margin" type="checkbox" onchange="updatePortfolio()" class="h-4 w-4 rounded border-slate-600 text-red-500 focus:ring-red-500" />
+              <span class="text-xs sm:text-sm text-slate-200">目前有使用融資或高倍數期貨槓桿</span>
+            </label>
+          </div>
+
+          <!-- 右側圓餅圖與評分結果 -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="relative h-52 w-full">
+              <canvas id="portfolioChart"></canvas>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs text-slate-400">防禦評分</span>
+                <span id="portfolio-score" class="text-3xl font-black text-emerald-400">95</span>
+              </div>
+              <div id="portfolio-badge" class="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-400">
+                機構級穩健防禦
+              </div>
+              <div id="portfolio-advice" class="text-xs text-slate-300 leading-relaxed space-y-1.5">
+                <!-- JS 動態建議 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組四：下週關鍵時間軸與市場紅綠燈 ==================== -->
+    <section id="module-timeline" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Module 04</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">下週 (2026/12/14–12/18) 關鍵時間軸與市場紅綠燈</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 時間軸 -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#111827] p-5">
+          <h3 class="text-sm sm:text-base font-bold text-white mb-4">全球總經與央行決策時間軸</h3>
+          <ol class="relative border-l border-slate-700 ml-2.5 space-y-5">
+            <li class="ml-5">
+              <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500/20 ring-4 ring-[#111827]">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              </span>
+              <div class="text-xs font-bold text-amber-400">12/14 (週一)</div>
+              <div class="text-sm font-bold text-white mt-0.5">日本 Q4 短觀大型製造業指數 &amp; G20 領袖峰會</div>
+              <p class="text-xs text-slate-400 mt-1">關注川普、普丁與習近平三方互動，對美中科技管制與伊朗局勢的牽動。</p>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/20 ring-4 ring-[#111827]">
+                <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              </span>
+              <div class="text-xs font-bold text-sky-400">12/15 (週二)</div>
+              <div class="text-sm font-bold text-white mt-0.5">美國生產者物價指數 (PPI)</div>
+              <p class="text-xs text-slate-400 mt-1">觀察上游物價是否因油價大跌出現降溫跡象，直接牽動美債殖利率動向。</p>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/20 ring-4 ring-[#111827]">
+                <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              </span>
+              <div class="text-xs font-bold text-sky-400">12/16 (週三)</div>
+              <div class="text-sm font-bold text-white mt-0.5">美國零售銷售數據 &amp; 台灣經濟部電價費率審議會</div>
+              <p class="text-xs text-slate-400 mt-1">驗證 7.23% 高房貸利率下美國內需消費是否疲軟；台灣市場預期電價凍漲，有助穩定製造業成本。</p>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500/20 ring-4 ring-[#111827]">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              </span>
+              <div class="text-xs font-bold text-amber-400">12/17 (週四)</div>
+              <div class="text-sm font-bold text-white mt-0.5">台灣央行第四季理監事會</div>
+              <p class="text-xs text-slate-400 mt-1">現階段重貼現率維持 2.00%，緊盯是否跟進微調利率（升半碼討論）及對 2027 出口與房市放款態度。</p>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500/20 ring-4 ring-[#111827]">
+                <span class="h-2 w-2 rounded-full bg-red-500"></span>
+              </span>
+              <div class="text-xs font-bold text-red-400">12/17 – 12/18 (週四至週五) • 高度警戒</div>
+              <div class="text-sm font-bold text-white mt-0.5">日本央行 (BoJ) 利率決策會議</div>
+              <p class="text-xs text-slate-400 mt-1">高盛預期日銀升息；日圓徘徊 160 中段干預警戒線，須嚴防日圓急升引發跨資產套利平倉 (Carry Trade Unwind) 風險。</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 市場水位觀察紅綠燈 -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#111827] p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white mb-4">市場水位觀察紅綠燈儀表板</h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between rounded-xl border border-red-500/30 bg-red-500/10 p-3">
+                <div>
+                  <div class="text-xs font-bold text-white">美國 10 年期公債殖利率</div>
+                  <div class="text-[11px] text-slate-300">紅燈警戒線：5.00%</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-extrabold text-red-400">4.90%</div>
+                  <span class="text-[10px] font-bold text-red-300">🔴 逼近警戒</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+                <div>
+                  <div class="text-xs font-bold text-white">VIX 恐慌指數</div>
+                  <div class="text-[11px] text-slate-300">觀察是否回落至 20.0 以下</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-extrabold text-amber-400">23.25</div>
+                  <span class="text-[10px] font-bold text-amber-300">🟡 警戒震盪</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+                <div>
+                  <div class="text-xs font-bold text-white">CBOE Put/Call Ratio</div>
+                  <div class="text-[11px] text-slate-300">前日 1.02，機構積極買進賣權</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-extrabold text-amber-400">1.25</div>
+                  <span class="text-[10px] font-bold text-amber-300">🟡 避險升溫</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+                <div>
+                  <div class="text-xs font-bold text-white">SPY 日線 RSI</div>
+                  <div class="text-[11px] text-slate-300">接近 30 超賣區，醞釀反彈契機</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-extrabold text-emerald-400">36.79</div>
+                  <span class="text-[10px] font-bold text-emerald-300">🟢 接近超賣</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-700 bg-slate-900/80 p-3.5">
+                <div class="text-xs font-bold text-amber-400 mb-1">台股技術面關鍵防線</div>
+                <ul class="text-xs text-slate-300 space-y-1 list-disc pl-4">
+                  <li>加權指數支撐帶：<strong class="text-white">34,500 – 35,700 點</strong>（20月均線與 11/23 低點）</li>
+                  <li>台積電 (2330) 防線：觀察能否穩守 <strong class="text-white">2,000 元</strong>整數關卡</li>
+                  <li>籌碼訊號：緊盯週一開盤外資現貨賣超是否收斂</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組五：原始報告 PDF 下載中心與全文預覽 ==================== -->
+    <section id="module-downloads" class="scroll-mt-20 space-y-5 pb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Module 05</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">原始報告 PDF 下載中心與全文預覽</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">完整收錄兩份 2026/12/12 研究報告原文、數據表格與來源標註，支援一鍵生成高解析度繁體中文 PDF</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 報告一卡片 -->
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-5 flex flex-col justify-between gap-4 hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="rounded bg-red-500/20 px-2 py-0.5 text-[11px] font-bold text-red-400">PDF 報告一</span>
+              <span class="text-xs text-slate-400">3 頁完整版 • 2026/12/12</span>
+            </div>
+            <h3 class="text-base font-bold text-white">20261212 本周全球市場衝擊型財經新聞深入研究報告.pdf</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              完整涵蓋全球主要市場與資產表現矩陣、聯準會 12 月升息與點陣圖、Nscale 暫停 Anthropic 450 億美元資料中心、中東停火油價暴跌、台股黑色星期五與下週關鍵指標。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2 border-t border-slate-800">
+            <button type="button" onclick="downloadReportPDF('report1')" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>下載 PDF 檔</span>
+            </button>
+            <button type="button" onclick="openPreviewModal('report1')" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 hover:border-amber-500/50 hover:text-amber-400 transition">
+              <span>線上閱讀全文</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 報告二卡片 -->
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-5 flex flex-col justify-between gap-4 hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="rounded bg-red-500/20 px-2 py-0.5 text-[11px] font-bold text-red-400">PDF 報告二</span>
+              <span class="text-xs text-slate-400">3 頁完整版 • 2026/12/12</span>
+            </div>
+            <h3 class="text-base font-bold text-white">20261212每日財經重點新聞研討.pdf</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              拆解本週市場矛盾本質（利率定價重估、AI 實體瓶頸、台股籌碼錯位），深入探討巴菲特價值投資與避險基金做空對沖策略、對照表與下週追蹤指標。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2 border-t border-slate-800">
+            <button type="button" onclick="downloadReportPDF('report2')" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>下載 PDF 檔</span>
+            </button>
+            <button type="button" onclick="openPreviewModal('report2')" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 hover:border-amber-500/50 hover:text-amber-400 transition">
+              <span>線上閱讀全文</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-[#070B14] py-6 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-7xl px-4">
+      2026/12/12 全球市場衝擊財經戰情室 • 本網頁內容完整彙整自兩份研究報告，僅供研究與資訊參考，不構成投資建議。
+    </div>
+  </footer>
+
+  <!-- ==================== 線上全文預覽彈窗 (Modal) ==================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#111827] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-4 sm:px-6 py-3.5 bg-[#0F172A]">
+        <h3 id="preview-modal-title" class="text-sm sm:text-base font-bold text-white truncate pr-4">報告全文預覽</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="preview-modal-download-btn" type="button" class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400 transition">下載此 PDF</button>
+          <button type="button" onclick="closePreviewModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="preview-modal-body" class="flex-1 overflow-y-auto bg-white p-4 sm:p-8 text-slate-900">
+        <!-- 動態載入白底黑字報告全文 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 友善 Toast 提示訊息 ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-xs sm:max-w-sm items-center gap-2.5 rounded-xl border border-amber-500/40 bg-[#111827]/95 px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-2xl backdrop-blur-md">
+    <span id="toast-spinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-amber-400 border-t-transparent shrink-0"></span>
+    <span id="toast-text">提示訊息</span>
+  </div>
+
+  <!-- ==================== 隱藏的 A4 PDF 排版專用區塊 ==================== -->
+  <div id="pdf-render-staging" aria-hidden="true">
+    <!-- 報告一完整 HTML -->
+    <div id="pdf-source-report1" class="pdf-doc">
+      <h1>2026年12月12日 本周全球市場衝擊型財經新聞深入研究報告</h1>
+      <p><strong>涵蓋期間：</strong>2026/12/05 – 2026/12/12（聚焦聯準會12月升息與鷹派點陣圖、Nscale 暫停 Anthropic 資料中心引發 AI 融資警訊、油價暴跌與台股黑色星期五）</p>
+
+      <h2>一、全球主要市場與資產本週表現矩陣</h2>
+      <p>本週全球金融市場再遭逢「鷹派央行 × AI 基礎設施融資疑慮」雙重衝擊。聯準會於 12 月 9 日一致投票升息 1 碼並釋出 2027 年再升息兩碼訊號，隔日新雲端業者 Nscale 宣布暫停價值 450 億美元的 Anthropic 資料中心工程，引爆週四道瓊狂瀉 1,586 點、週五台股崩跌 2,065 點的連鎖拋售；所幸週五國際油價因中東停火預期大跌逾 6%-8%，暫時緩和了部分恐慌情緒。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">資產類別/關鍵指數</th>
+            <th style="width:18%;">本週收盤價位(12/11)</th>
+            <th style="width:22%;">單週/週五關鍵變動</th>
+            <th style="width:40%;">核心驅動背景與結構特徵</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>標普500指數 (S&amp;P 500)</td>
+            <td>7,066.17 點</td>
+            <td>週五 +0.3% (+19.60點) / 單週 -3.2%</td>
+            <td>週四暴跌 2.91% 後週五溫和止穩，單週累計下跌 230.90 點，年初至今漲幅收斂至 +3.2% (AP News)</td>
+          </tr>
+          <tr>
+            <td>那斯達克綜合指數 (Nasdaq)</td>
+            <td>23,587.96 點</td>
+            <td>週五 +1.1% (+253.62點) / 單週 -2.5%</td>
+            <td>週五靠博通 (+8.72%)、美光 (+6.62%) 與 Meta (+5.85%) 反彈縮減週跌幅至 598.82 點 (AP News、Motley Fool)</td>
+          </tr>
+          <tr>
+            <td>道瓊工業指數 (DJIA)</td>
+            <td>48,993.88 點</td>
+            <td>週五 -0.3% (-154.71點) / 單週 -3.5%</td>
+            <td>週四重挫 1,586.58 點創 11 月初以來最大單日跌幅，週五失守四萬九千點、全週跌 1,766.91 點 (AP News、Nasdaq)</td>
+          </tr>
+          <tr>
+            <td>羅素 2000 指數 (Russell 2000)</td>
+            <td>2,646.16 點</td>
+            <td>週五 -0.3% / 單週 -4.6%</td>
+            <td>高利率預期壓抑小型股表現，全週下跌 126.75 點，年初至今仍維持 +6.6% 正報酬 (AP News)</td>
+          </tr>
+          <tr>
+            <td>台股加權指數 (TAIEX)</td>
+            <td>36,814.39 點</td>
+            <td>週五 -5.31% (-2,065.73點) / 單週 -10.13%</td>
+            <td>創史上第 6 大單日收盤跌點，全週跌 4,149.07 點；週五三大法人賣超 707.89 億元、融資單日大減 95.79 億元 (太報、三立新聞網)</td>
+          </tr>
+          <tr>
+            <td>美國10年期公債殖利率</td>
+            <td>4.88% – 4.93%</td>
+            <td>週五自 4.99% 回落</td>
+            <td>週四與週五股市重挫引發美債避險買盤，加上油價大跌壓抑通膨預期，殖利率重返 5% 下方 (CEO Economy、BNN Bloomberg)</td>
+          </tr>
+          <tr>
+            <td>布蘭特原油 / WTI</td>
+            <td>布蘭特 $82.74 / WTI $76.95</td>
+            <td>週五分別暴跌 8.25% / 6.06%</td>
+            <td>美國眾議院表決限制伊朗戰事與以色列政權更迭點燃停火希望，布蘭特原油創 4 個月新低 (CEO Economy、investingLive)</td>
+          </tr>
+          <tr>
+            <td>現貨黃金 / 比特幣 (BTC)</td>
+            <td>黃金 ~$3,721-$3,747 / BTC ~$46,588</td>
+            <td>黃金回穩；BTC 單週大跌逾 22%</td>
+            <td>德州買入 5 億美元金條支撐金價；BTC 歷經上週末 4.2 萬暴跌後低檔震盪 (Motley Fool、Charles Schwab、CEO Economy)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>二、本週四大衝擊型財經事件與總經數據深度剖析</h2>
+      <h3>1. 聯準會一致升息 1 碼至 4.00%-4.25%，點陣圖預告 2027 年再升兩碼</h3>
+      <ul>
+        <li><strong>決議與經濟預測：</strong>在聯準會主席華許 (Kevin Warsh) 主持下，FOMC 於 12 月 9 日以 12 比 0 一致表決升息 25 個基點至 4.00%-4.25%（最近三次會議第二次升息），並將 2026 年美國實質 GDP 成長率中位數預測自 9 月的 2.3% 大幅上調至 2.9% (Federal Reserve、KPMG)。</li>
+        <li><strong>鷹派點陣圖衝擊：</strong>最新利率點陣圖顯示，18 位官員中有 9 位預期 2027 年至少再升息兩碼、另有 8 位預期升息三碼，且聲明明確將「AI 相關需求」列為實質通膨風險來源 (KPMG)。雖然 12 月 10 日公布的美國 11 月 CPI 月減 0.1%、核心 CPI 月增溫和 (+0.2%)，但仍無法抵銷市場對延長緊縮週期的恐懼 (Nasdaq)。</li>
+      </ul>
+
+      <h3>2. AI 基建融資首現裂痕：Nscale 暫停 Anthropic 450 億美元園區工程，輝達內控與財務背書受考驗</h3>
+      <ul>
+        <li><strong>項目停工與融資斷鏈：</strong>12 月 10 日，獲輝達支持的英國新雲端開發商 Nscale 宣布暫停西維吉尼亞州 8 GW「Monarch Compute Campus」資料中心建設（Anthropic 原承諾至 2033 年租賃近 450 億美元算力），並取消 16.5 億美元收購 Anyscale 及延後 IPO (TechCrunch、Taipei Times、Motley Fool)。</li>
+        <li><strong>「輝達銀行」緊縮警訊：</strong>停工主因在於輝達信用背書延宕，且輝達在延後提交的季報中罕見示警合作夥伴面臨融資與電力取得延誤，並揭露自身內部財務控制「不應再被依賴」(TechCrunch)。消息引爆重機械與基建概念股同步重挫（開拓重工週四跌 7.8%、CoreWeave 跌 6.4%），凸顯資料中心融資從「現金流驅動」轉向「舉債驅動」後對高利率的高度脆弱性 (Nasdaq、KPMG)。</li>
+      </ul>
+
+      <h3>3. 中東停火曙光壓垮國際油價 8.25%，美股「23 小時交易」首週亞洲資金成主力</h3>
+      <ul>
+        <li><strong>地緣政治降溫與油價急挫：</strong>美國眾議院表決通過限制伊朗戰事法案，加上以色列政壇變天（納坦雅胡下台、新任總理艾森科特訪美），市場押注伊朗戰事有望邁向和解，帶動布蘭特原油週五暴跌 8.25% 收 82.74 美元、WTI 跌至 76.95 美元 (CEO Economy、PrimeXBT、Around Prague)。航空股隨之走強，能源巨頭艾克森美孚 (-5.26%) 與雪佛龍 (-5.53%) 同步下挫 (Motley Fool)。</li>
+        <li><strong>美股 23/5 交易新紀元：</strong>本週美股正式啟動「23 小時交易」首週，輝達單週夜盤成交額即高達 22 億美元，其中亞洲投資人成為主要推動力，亦意味未來亞洲盤時段對美股財報與突發消息的即時定價波動將更加劇烈 (鉅亨網 / LINE TODAY)。</li>
+      </ul>
+
+      <h3>4. 台股黑色星期五暴跌 2,065 點；台積電秒填息與國安基金兆元擴容案推進</h3>
+      <ul>
+        <li><strong>權王基本面與籌碼冰火兩重天：</strong>台積電 (2330) 於 12 月 10 日除息 7 元開盤即上演「秒填息」（改採季配息來第 24 次當日填息），並拍板 Q3 現金股利調高至 9 元及宣布明年啟動台灣 13 座晶圓廠擴產徵才、2 奈米產能翻倍 (鉅亨網 / LINE TODAY、CMoney)。然受美股科技股重挫外溢影響，台股 12 月 11 日暴跌 2,065.73 點收 36,814.39 點（單週跌 10.13%），台積電單日重挫 100 元 (太報)。</li>
+        <li><strong>穩市數據與兆元國安基金：</strong>金管會於 12 月 11 日盤後公布兩大穩市數據：整戶擔保維持率仍處健康的 173.76%，穩市措施上路以來借券賣出占比自 1.19% 降至 0.68%，且新增 68 件上市櫃庫藏股買回計畫（上限 166.83 億元）(工商時報)。政策面上，立法院財委會 12 月 7 日已正式審查國安基金擴增至 1 兆至 2 兆元條例草案，力拚年底前三讀 (經濟日報)。</li>
+      </ul>
+
+      <h2>三、下週 (12/14-12/18) 全球市場關鍵觀察指標</h2>
+      <ul>
+        <li><strong>12 月 14 日 (週一)：</strong>日本 Q4 短觀大型製造業指數公布，以及 G20 領袖峰會登場（關注川普、普丁與習近平三方互動對美中科技管制與伊朗局勢的牽動）(Trading Economics、Dinastro)。</li>
+        <li><strong>12 月 16 日 (週三)：</strong>經濟部召開電價費率審議會（市場預期電價凍漲，有助穩定台灣製造業成本預期）(太報)。</li>
+        <li><strong>12 月 17-18 日 (週四至週五)：</strong>日本央行 (BoJ) 利率決策會議。高盛預期日銀下週將升息，在日圓徘徊 160 中段干預警戒線下，須高度防範日圓急升引發的跨資產套利平倉 (Carry Trade Unwind) 風險 (investingLive)。</li>
+        <li><strong>台股技術面防線：</strong>觀察台積電能否穩守 2,000 元整數關卡，以及加權指數在 34,500-35,700 點區間（20 月均線與 11/23 低點支撐帶）的止跌築底訊號 (三立新聞網、CMoney)。</li>
+      </ul>
+    </div>
+
+    <!-- 報告二完整 HTML -->
+    <div id="pdf-source-report2" class="pdf-doc">
+      <h1>2026年12月12日 每日財經重點新聞研討</h1>
+
+      <h2>一、研究核心：本週 (12/07-12/12) 市場矛盾的本質拆解</h2>
+      <p>本週全球金融市場經歷了「高利率重啟」與「AI 擴張遇阻」的雙重壓力測試，美股與台股同步出現劇烈重估。</p>
+      <ul>
+        <li><strong>1. 利率定價重估 (Valuation Reset)：</strong>台灣時間 12/10 凌晨，聯準會 (Fed) 以 12 比 0 全票通過升息 1 碼至 4.00%-4.25%，並將 2027 年底利率中位數預期上修至 4.6%（18 位官員中有 17 人預估明年再升 2 至 3 碼），同時上調明年核心 PCE 通膨預估至 2.7%。配合美國 Q4 (11 月) CPI 年增率維持 3.7%、核心 CPI 加速升至 2.9%，且 30 年期固定房貸利率站上 7.23%，市場原本期待「高利率即將結束」的樂觀假設正式破滅。截至 12/11 收盤，美國 2 年期公債殖利率達 4.74%、10 年期達 4.90%，逼近 5% 心理關卡。</li>
+        <li><strong>2. AI 資本支出的「實體瓶頸」浮現：</strong>輝達 (Nvidia) 於 12/09 補交延遲的 10-Q 季報並將執行長黃仁勳年薪調降至 1 美元，雖暫時消除財報違約疑慮，但文件首度警告「資料中心合作夥伴正難以取得融資、土地與電力」，並坦承財務內控重大缺失與重新評估部分台灣受管制出貨的合規性。隨後獲輝達投資的 Nscale 在西維吉尼亞州園區因融資未完全到位而啟動縮編，證實 AI 擴張已從「只要有晶片就能蓋」轉向受制於資金成本與基礎設施的階段。</li>
+        <li><strong>3. 台股籌碼脆弱度與時差錯位：</strong>台股本週單週兩度出現逾 2,000 點的長黑重挫——週一 (12/07) 暴跌 2,077.18 點 (-5.07%) 收 38,886.28 點，跌破月線與年線；週五 (12/11) 再度重挫 2,065.73 點 (-5.31%) 收 36,814.39 點，三大法人單日聯手大賣 707.90 億元（外資賣超 501.88 億元、投信轉賣 97.52 億元、自營商賣超 108.50 億元）。值得注意的是，台灣週五收盤反映的是週四美股科技股重挫；而週五美股夜盤在布蘭特原油暴跌 6% 至每桶 US$85-86.25（四個月新低）緩解通膨壓力下，帶動 Nasdaq 反彈 +1.1%、費城半導體指數 (SOX) 強彈 +4.24% 收 9,167.84 點，但美股三大指數全週仍收黑（S&amp;P 500 週跌 3.2%、Dow 跌 3.5%、Nasdaq 跌 2.5%）。</li>
+        <li><strong>4. 資金與市場結構轉向 (12/12 今日觀察)：</strong>今年以來超短期美債 ETF（如 SGOV）吸金高達 US$531.9 億，私人客戶近一週持續加碼美國國庫券 (+US$13 億)；同時今日外銀指出美股邁向 23 小時交易制，將加速台股與 ADR 價差收斂並可能分流白天資金，而台股期貨在年底外資休假前已出現逾 10 萬口的多空對峙。</li>
+      </ul>
+
+      <h2>二、投資人因應之道 (一)：巴菲特價值投資理論視角</h2>
+      <ul>
+        <li><strong>1.「利率是資產價格的地心引力」— 重估估值基準：</strong>當美國 10 年期公債殖利率來到 4.90%、無風險 0-3 個月期國庫券殖利率逼近 4.7% 時，任何仰賴多年後才獲利或靠舉債擴張的高本益比公司都會受到極大重力拉扯。投資人應優先淘汰高負債、現金流為負的純題材股，將核心持股集中於具備寬廣經濟護城河與充沛自由現金流的企業。</li>
+        <li><strong>2.「退潮時才知道誰沒穿褲子」— 檢視 AI 供應鏈真實體質：</strong>台灣主計總處預估 2027 年經濟成長率將從 2026 年的 13.28% 放緩至 6.5%，投資人應嚴格檢視企業的應收帳款品質、客戶集中度與合規風險，而非單憑訂單傳聞追價。</li>
+        <li><strong>3.「別人恐懼時我貪婪」的兩大前提：手上有現金 × 安全邊際：</strong>台股單週兩度重挫逾 2,000 點、VIX 處於 23.25 警戒區、SPY 日 RSI 降至 36.79。巴菲特不會在半山腰把子彈打光，而是在市場過熱時將資金停泊在超短期美國公債領息，等到優質龍頭股價格遠低於內在價值時，才從容分批買進。</li>
+        <li><strong>4. 嚴守「能力圈原則 (Circle of Competence)」：</strong>面對美國對東南亞遠端算力出口管制、輝達內控審查等難以預測的法規與地緣變數，應將其放在「太難理解」的籃子裡，轉而選擇定價能力強、受政治干擾較小的內需防禦或核心基礎設施資產。</li>
+      </ul>
+
+      <h2>三、投資人因應之道 (二)：避險基金做空理論視角</h2>
+      <ul>
+        <li><strong>1. 做空不看「貴不貴」，只看「催化劑與敘事反轉」：</strong>本週聯準會點陣圖轉鷹，加上輝達 10-Q 親口證實「資料中心夥伴面臨融資與電力瓶頸」，構成了教科書等級的「敘事反轉催化劑」。一般投資人應果斷對基本面惡化或受融資緊縮衝擊的持股減碼，而非盲目攤平。</li>
+        <li><strong>2. 多空配對交易 (Long / Short Pair Trade) 而非盲目「裸空大盤」：</strong>週五費半突然大漲 +4.24% 正是裸空大盤最害怕的軋空風險。專業避險基金採取配對交易：做多資產負債表健康、能透過 AI 提升獲利的龍頭企業 (Long Quality)，同時放空或減碼高槓桿二三線邊緣供應鏈 (Short Junk)。一般投資人可轉化為「換股操作」。</li>
+        <li><strong>3. 尾部風險對沖與部位控管：</strong>CBOE S&amp;P 500 Put/Call Ratio 於 12/11 跳升至 1.25（高於前日 1.02），顯示機構積極買進賣權避險。一般投資人最簡單有效的對沖工具是保留 30%-50% 的現金與超短期美債 ETF，搭配 5%-15% 的黃金或商品避險部位，並且絕對不開融資槓桿。</li>
+      </ul>
+
+      <h2>四、巴菲特 vs. 避險基金應對框架對照表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>思考維度</th>
+            <th>巴菲特價值投資理論（防禦與逢低佈局）</th>
+            <th>避險基金做空與對沖理論（風險控管與汰弱）</th>
+            <th>一般投資人實戰轉化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>核心出發點</td>
+            <td>利率為地心引力，尋找具護城河與現金流的低估資產</td>
+            <td>尋找敘事反轉催化劑，避開高槓桿與基本面惡化標的</td>
+            <td>檢視持股的自由現金流與負債比，遠離純題材股</td>
+          </tr>
+          <tr>
+            <td>面對市場暴跌</td>
+            <td>預留短債/現金，待安全邊際浮現後分批承接</td>
+            <td>不盲目抄底也不裸空，透過多空配對降低市場貝他風險</td>
+            <td>拒絕融資抄底，利用反彈把弱勢股換成龍頭或短債</td>
+          </tr>
+          <tr>
+            <td>工具與保險</td>
+            <td>高流動性美國短期國庫券（領取高息等待機會）</td>
+            <td>指數賣權（Put/Call Ratio 升至 1.25）、期貨避險</td>
+            <td>提高類現金與短債比重至 30%-50%，配置 5%-15% 避險資產</td>
+          </tr>
+          <tr>
+            <td>最大忌諱</td>
+            <td>在不懂的風險（能力圈外）中因恐慌或貪婪重壓</td>
+            <td>缺乏催化劑就逆勢做空，或在反彈中被軋空斷頭</td>
+            <td>槓桿開太滿、在多空劇烈雙巴盤中頻繁追高殺低</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>五、下週 (2026/12/14-12/18) 關鍵時間軸與追蹤指標</h2>
+      <ul>
+        <li><strong>1. 12/15 (二) 美國生產者物價指數 (PPI)：</strong>觀察上游物價是否因油價大跌而出現降溫跡象，直接影響美債殖利率動向。</li>
+        <li><strong>2. 12/16 (三) 美國零售銷售數據：</strong>驗證在 7.23% 高房貸利率與高通膨下，美國內需消費是否出現疲態。</li>
+        <li><strong>3. 12/17 (四) 台灣央行第四季理監事會：</strong>現階段重貼現率維持 2.00%，緊盯是否跟進微調利率（升半碼討論）以及對 2027 年台灣出口與房市放款的態度。</li>
+        <li><strong>4. 市場水位觀察紅綠燈：</strong>密切追蹤美國 10 年期公債殖利率（目前 4.90%）能否守住 5% 以下、VIX（目前 23.25）能否回落至 20 以下，以及台股週一開盤後外資現貨賣超是否收斂。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript 互動邏輯 ==================== -->
+  <script>
+    // -------------------- 1. 市場表現矩陣資料 --------------------
+    const marketMatrixData = [
+      {
+        name: '標普500 (S&P 500)',
+        cat: 'us',
+        close: '7,066.17 點',
+        change: '週五 +0.3% (+19.60點) / 單週 -3.2% (-230.90點)',
+        trend: 'down',
+        desc: '週四暴跌 2.91% 後週五溫和止穩，年初至今漲幅收斂至 +3.2% (AP News)。'
+      },
+      {
+        name: '那斯達克 (Nasdaq)',
+        cat: 'us',
+        close: '23,587.96 點',
+        change: '週五 +1.1% (+253.62點) / 單週 -2.5% (-598.82點)',
+        trend: 'down',
+        desc: '週五靠博通 (+8.72%)、美光 (+6.62%) 與 Meta (+5.85%) 反彈縮減週跌幅 (AP News、Motley Fool)。'
+      },
+      {
+        name: '道瓊工業 (DJIA)',
+        cat: 'us',
+        close: '48,993.88 點',
+        change: '週五 -0.3% (-154.71點) / 單週 -3.5% (-1,766.91點)',
+        trend: 'down',
+        desc: '週四重挫 1,586.58 點創 11 月初以來最大單日跌幅，週五失守四萬九千點 (AP News、Nasdaq)。'
+      },
+      {
+        name: '羅素 2000 (Russell 2000)',
+        cat: 'us',
+        close: '2,646.16 點',
+        change: '週五 -0.3% / 單週 -4.6% (-126.75點)',
+        trend: 'down',
+        desc: '高利率預期壓抑小型股表現，年初至今仍維持 +6.6% 正報酬 (AP News)。'
+      },
+      {
+        name: '費城半導體 (SOX)',
+        cat: 'us',
+        close: '9,167.84 點',
+        change: '週五夜盤強彈 +4.24%',
+        trend: 'up',
+        desc: '隨油價暴跌緩解通膨壓力，週五夜盤大幅反彈，但全週科技股仍承壓。'
+      },
+      {
+        name: '台股加權 (TAIEX)',
+        cat: 'tw',
+        close: '36,814.39 點',
+        change: '週五 -5.31% (-2,065.73點) / 單週 -10.13% (-4,149.07點)',
+        trend: 'down',
+        desc: '史上第 6 大單日跌點；週五三大法人賣超 707.89 億（外資 -501.88 億、投信 -97.52 億、自營商 -108.50 億）、融資大減 95.79 億；週一 (12/07) 亦曾暴跌 2,077.18 點 (-5.07%)。'
+      },
+      {
+        name: '美國10年期公債殖利率',
+        cat: 'macro',
+        close: '4.88% – 4.93% (收約 4.90%)',
+        change: '週五自 4.99% 回落 (2年期 4.74%)',
+        trend: 'neutral',
+        desc: '股市重挫引發美債避險買盤，加上油價大跌壓抑通膨預期，殖利率重返 5% 下方。'
+      },
+      {
+        name: '布蘭特原油 / WTI',
+        cat: 'macro',
+        close: '布蘭特 $82.74 / WTI $76.95',
+        change: '週五暴跌 -8.25% / -6.06%',
+        trend: 'down',
+        desc: '美眾院限制伊朗戰事、以色列政權更迭點燃停火希望，布蘭特創 4 個月新低。'
+      },
+      {
+        name: '現貨黃金 / 比特幣 (BTC)',
+        cat: 'macro',
+        close: '黃金 ~$3,721-$3,747 / BTC ~$46,588',
+        change: '黃金回穩 / BTC 單週大跌逾 22%',
+        trend: 'down',
+        desc: '德州買入 5 億美元金條支撐金價；BTC 歷經上週末 4.2 萬暴跌後低檔震盪。'
+      }
+    ];
+
+    let currentMatrixCat = 'all';
+
+    function filterMatrix(cat) {
+      currentMatrixCat = cat;
+      document.querySelectorAll('.matrix-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'matrix-filter-btn rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-slate-950';
+        } else {
+          btn.className = 'matrix-filter-btn rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700';
+        }
+      });
+      renderMatrixTable();
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById('matrix-tbody');
+      const keyword = (document.getElementById('matrix-search').value || '').trim().toLowerCase();
+      const filtered = marketMatrixData.filter(item => {
+        const matchCat = currentMatrixCat === 'all' || item.cat === currentMatrixCat;
+        const matchKey = !keyword ||
+          item.name.toLowerCase().includes(keyword) ||
+          item.desc.toLowerCase().includes(keyword) ||
+          item.change.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">查無符合條件的資產資料</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const badgeColor = item.trend === 'up'
+          ? 'text-emerald-400'
+          : (item.trend === 'down' ? 'text-red-400' : 'text-amber-300');
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-3 font-bold text-white whitespace-nowrap">${item.name}</td>
+            <td class="py-3 px-3 font-semibold text-slate-200 whitespace-nowrap">${item.close}</td>
+            <td class="py-3 px-3 font-semibold ${badgeColor}">${item.change}</td>
+            <td class="py-3 px-3 text-slate-300 leading-relaxed">${item.desc}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------- 2. 四大衝擊事件頁籤 --------------------
+    const shockEventsData = [
+      {
+        badge: '聯準會鷹派轉向 • 利率重估',
+        title: '聯準會一致升息 1 碼至 4.00%-4.25%，點陣圖預告 2027 再升 2–3 碼',
+        metrics: [
+          { label: 'FOMC 投票結果', value: '12 : 0 升息 1 碼', color: 'text-amber-400' },
+          { label: '2027 利率中位數', value: '上修至 4.6%', color: 'text-red-400' },
+          { label: '2026 美國 GDP 預測', value: '2.3% → 2.9%', color: 'text-emerald-400' },
+          { label: '30 年固定房貸利率', value: '站上 7.23%', color: 'text-red-400' }
+        ],
+        bullets: [
+          '<strong>華許 (Kevin Warsh) 主持鷹派決議：</strong>12/9（台灣時間 12/10 凌晨）一致升息 25 個基點至 4.00%-4.25%，為近三次會議第二次升息。',
+          '<strong>點陣圖與 AI 通膨風險：</strong>18 位官員中有 17 位預估 2027 年再升息 2 至 3 碼（9 位預期升 2 碼、8 位預期升 3 碼），2027 核心 PCE 上調至 2.7%，聲明更首度將「AI 相關需求」列為實質通膨風險來源。',
+          '<strong>通膨數據難安撫市場：</strong>美國 11 月 CPI 年增維持 3.7%（月減 0.1%）、核心 CPI 年增加速至 2.9%（月增 0.2%），高利率結束的樂觀假設正式破滅。'
+        ]
+      },
+      {
+        badge: 'AI 基礎設施警訊 • 實體瓶頸',
+        title: 'Nscale 暫停 Anthropic 450 億美元園區，輝達內控與融資背書受考驗',
+        metrics: [
+          { label: '暫停園區規模', value: '8 GW / $450 億', color: 'text-red-400' },
+          { label: '取消收購案', value: 'Anyscale $16.5 億', color: 'text-amber-400' },
+          { label: '開拓重工 (CAT)', value: '週四重挫 -7.8%', color: 'text-red-400' },
+          { label: 'CoreWeave', value: '週四重挫 -6.4%', color: 'text-red-400' }
+        ],
+        bullets: [
+          '<strong>新雲端融資斷鏈：</strong>英國新雲端商 Nscale 12/10 宣布暫停西維吉尼亞州 8 GW Monarch Compute Campus 建設（Anthropic 原承諾租賃近 450 億美元算力），並取消 16.5 億美元收購 Anyscale 與延後 IPO。',
+          '<strong>輝達 10-Q 罕見示警：</strong>輝達 12/09 補交延遲季報並將黃仁勳年薪調降至 1 美元，首度警告「資料中心合作夥伴正難以取得融資、土地與電力」，並坦承財務內控重大缺失與重評部分台灣受管制出貨合規性。',
+          '<strong>商業模式壓力測試：</strong>凸顯 AI 資料中心擴張已從「只要有晶片就能蓋」的現金流驅動，轉向對高利率高度脆弱的舉債驅動階段。'
+        ]
+      },
+      {
+        badge: '地緣降溫 • 交易制度變革',
+        title: '中東停火曙光壓垮油價 8.25%，美股 23 小時交易首週亞洲資金成主力',
+        metrics: [
+          { label: '布蘭特原油週五', value: '-8.25% ($82.74)', color: 'text-emerald-400' },
+          { label: '輝達夜盤週成交', value: '高達 22 億美元', color: 'text-amber-400' },
+          { label: 'SGOV 今年吸金', value: '531.9 億美元', color: 'text-sky-400' },
+          { label: '艾克森美孚 / 雪佛龍', value: '-5.26% / -5.53%', color: 'text-red-400' }
+        ],
+        bullets: [
+          '<strong>地緣降溫與油價急挫：</strong>美眾院通過限制伊朗戰事法案，加上以色列納坦雅胡下台、新任總理艾森科特訪美，油價暴跌創 4 個月新低，航空股走強、能源巨頭同步下挫。',
+          '<strong>美股 23/5 交易新紀元：</strong>美股啟動 23 小時交易首週，輝達夜盤單週成交 22 億美元，亞洲資金成主力，將加速台股與 ADR 價差收斂並可能分流白天資金。',
+          '<strong>避險資金湧入短債：</strong>超短期美債 ETF (SGOV) 今年吸金 531.9 億美元，私人客戶近一週持續加碼美國國庫券 13 億美元。'
+        ]
+      },
+      {
+        badge: '台股籌碼震盪 • 政策護盤',
+        title: '台股黑色星期五暴跌 2,065 點，台積電秒填息與兆元國安基金推進',
+        metrics: [
+          { label: '台股單週跌幅', value: '-10.13% (-4,149點)', color: 'text-red-400' },
+          { label: '整戶擔保維持率', value: '173.76% (健康)', color: 'text-emerald-400' },
+          { label: '新增庫藏股計畫', value: '68 件 (166.83 億)', color: 'text-amber-400' },
+          { label: '國安基金擴容草案', value: '1 兆 – 2 兆元', color: 'text-sky-400' }
+        ],
+        bullets: [
+          '<strong>台積電基本面與股價背離：</strong>台積電 (2330) 12/10 除息 7 元上演第 24 次秒填息，Q3 現金股利調高至 9 元，明年啟動台灣 13 座晶圓廠擴產且 2 奈米產能翻倍；然受美股外溢衝擊，週五仍重挫 100 元。',
+          '<strong>金管會穩市數據：</strong>12/11 盤後公布整戶擔保維持率維持 173.76%，借券賣出占比自 1.19% 降至 0.68%，新增 68 件上市櫃庫藏股買回計畫。',
+          '<strong>籌碼與政策對峙：</strong>立院財委會 12/7 已審查國安基金擴增至 1-2 兆元草案力拚年底前三讀；年底外資休假前，台股期貨已出現逾 10 萬口多空對峙。'
+        ]
+      }
+    ];
+
+    function selectShockTab(idx) {
+      document.querySelectorAll('.shock-tab-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'shock-tab-btn rounded-xl border border-amber-500 bg-amber-500/15 p-3 text-left transition';
+          btn.children[0].className = 'text-[11px] font-bold text-amber-400';
+          btn.children[1].className = 'text-xs sm:text-sm font-bold text-white mt-0.5';
+        } else {
+          btn.className = 'shock-tab-btn rounded-xl border border-slate-800 bg-[#111827] p-3 text-left hover:border-slate-700 transition';
+          btn.children[0].className = 'text-[11px] font-bold text-slate-400';
+          btn.children[1].className = 'text-xs sm:text-sm font-bold text-slate-200 mt-0.5';
+        }
+      });
+
+      const d = shockEventsData[idx];
+      document.getElementById('shock-tab-content').innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <span class="inline-block rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-400">${d.badge}</span>
+            <h3 class="text-base sm:text-xl font-bold text-white mt-2">${d.title}</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${d.metrics.map(m => `
+              <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <div class="text-[11px] text-slate-400">${m.label}</div>
+                <div class="text-sm sm:text-base font-extrabold ${m.color} mt-0.5">${m.value}</div>
+              </div>
+            `).join('')}
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
+            ${d.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // -------------------- 3. Chart.js 圖表初始化 --------------------
+    let marketChart = null;
+    let fedChart = null;
+    let portfolioChart = null;
+
+    const chartDatasets = {
+      weekly: {
+        labels: ['那斯達克 (Nasdaq)', '標普500 (S&P 500)', '道瓊工業 (DJIA)', '羅素2000', '台股加權 (TAIEX)', '比特幣 (BTC)'],
+        data: [-2.5, -3.2, -3.5, -4.6, -10.13, -22.0],
+        label: '單週漲跌幅 (%)'
+      },
+      friday: {
+        labels: ['費城半導體 (SOX)', '那斯達克 (Nasdaq)', '標普500 (S&P 500)', '道瓊工業 (DJIA)', '台股加權 (TAIEX)', 'WTI 原油', '布蘭特原油'],
+        data: [4.24, 1.1, 0.3, -0.3, -5.31, -6.06, -8.25],
+        label: '12/11 週五單日變動 (%)'
+      }
+    };
+
+    function initCharts() {
+      // 圖表 1：全球市場漲跌幅
+      const ctx1 = document.getElementById('marketPerformanceChart').getContext('2d');
+      marketChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: chartDatasets.weekly.labels,
+          datasets: [{
+            label: chartDatasets.weekly.label,
+            data: chartDatasets.weekly.data,
+            backgroundColor: chartDatasets.weekly.data.map(v => v >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(239, 68, 68, 0.8)'),
+            borderRadius: 6,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.parsed.x > 0 ? '+' : ''}${ctx.parsed.x}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(51, 65, 85, 0.4)' },
+              ticks: { color: '#94A3B8', callback: v => v + '%' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#E2E8F0', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 圖表 2：2027 年聯準會點陣圖分佈
+      const ctx2 = document.getElementById('fedDotPlotChart').getContext('2d');
+      fedChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['預期再升 2 碼 (9位)', '預期再升 3 碼 (8位)', '其他預期 (1位)'],
+          datasets: [{
+            data: [9, 8, 1],
+            backgroundColor: ['#F59E0B', '#EF4444', '#64748B'],
+            borderColor: '#111827',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#E2E8F0', padding: 14, font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 圖表 3：防禦型資產配置圓餅圖
+      const ctx3 = document.getElementById('portfolioChart').getContext('2d');
+      portfolioChart = new Chart(ctx3, {
+        type: 'doughnut',
+        data: {
+          labels: ['現金/超短債', '黃金/避險', '核心龍頭股', '高槓桿題材股'],
+          datasets: [{
+            data: [40, 10, 45, 5],
+            backgroundColor: ['#38BDF8', '#F59E0B', '#10B981', '#EF4444'],
+            borderColor: '#111827',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#CBD5E1', boxWidth: 10, font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setMarketChartMode(mode) {
+      const btnW = document.getElementById('chart-mode-weekly');
+      const btnF = document.getElementById('chart-mode-friday');
+      if (mode === 'weekly') {
+        btnW.className = 'rounded-md bg-amber-500 px-3 py-1 font-bold text-slate-950 transition';
+        btnF.className = 'rounded-md px-3 py-1 font-medium text-slate-300 hover:text-white transition';
+      } else {
+        btnF.className = 'rounded-md bg-amber-500 px-3 py-1 font-bold text-slate-950 transition';
+        btnW.className = 'rounded-md px-3 py-1 font-medium text-slate-300 hover:text-white transition';
+      }
+      const ds = chartDatasets[mode];
+      marketChart.data.labels = ds.labels;
+      marketChart.data.datasets[0].label = ds.label;
+      marketChart.data.datasets[0].data = ds.data;
+      marketChart.data.datasets[0].backgroundColor = ds.data.map(v => v >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(239, 68, 68, 0.8)');
+      marketChart.update();
+    }
+
+    // -------------------- 4. 防禦型資產配置檢核計算機 --------------------
+    function resetPortfolioPreset() {
+      document.getElementById('slider-cash').value = 40;
+      document.getElementById('slider-gold').value = 10;
+      document.getElementById('slider-core').value = 45;
+      document.getElementById('slider-spec').value = 5;
+      document.getElementById('check-margin').checked = false;
+      updatePortfolio();
+    }
+
+    function updatePortfolio() {
+      const cash = parseInt(document.getElementById('slider-cash').value, 10);
+      const gold = parseInt(document.getElementById('slider-gold').value, 10);
+      const core = parseInt(document.getElementById('slider-core').value, 10);
+      const spec = parseInt(document.getElementById('slider-spec').value, 10);
+      const useMargin = document.getElementById('check-margin').checked;
+
+      const total = cash + gold + core + spec || 1;
+      const pCash = Math.round((cash / total) * 100);
+      const pGold = Math.round((gold / total) * 100);
+      const pCore = Math.round((core / total) * 100);
+      const pSpec = Math.max(0, 100 - pCash - pGold - pCore);
+
+      document.getElementById('val-cash').textContent = pCash;
+      document.getElementById('val-gold').textContent = pGold;
+      document.getElementById('val-core').textContent = pCore;
+      document.getElementById('val-spec').textContent = pSpec;
+
+      if (portfolioChart) {
+        portfolioChart.data.datasets[0].data = [pCash, pGold, pCore, pSpec];
+        portfolioChart.update();
+      }
+
+      // 評分演算法
+      let score = 100;
+      const advices = [];
+
+      if (pCash < 30) {
+        score -= (30 - pCash) * 1.1;
+        advices.push('• 現金與超短債低於 30%，建議拉高至 30%-50% 以保留逢低承接子彈。');
+      } else if (pCash > 60) {
+        score -= 5;
+        advices.push('• 現金比例偏高，可於優質龍頭出現安全邊際時分批佈局。');
+      }
+
+      if (pGold < 5) {
+        score -= 10;
+        advices.push('• 缺乏黃金/商品避險部位，建議配置 5%-15% 對沖尾部風險。');
+      } else if (pGold > 20) {
+        score -= 5;
+        advices.push('• 黃金避險部位略高於 15% 建議上限。');
+      }
+
+      if (pSpec > 15) {
+        score -= (pSpec - 15) * 1.2;
+        advices.push('• 高槓桿/純題材股占比過高，建議趁反彈換股至具護城河核心龍頭。');
+      }
+
+      if (useMargin) {
+        score -= 35;
+        advices.push('• ⚠️ 嚴重警訊：高波動期（單週兩次兩千點急殺）切忌融資，請立即降槓桿！');
+      }
+
+      score = Math.max(5, Math.min(100, Math.round(score)));
+      const scoreEl = document.getElementById('portfolio-score');
+      const badgeEl = document.getElementById('portfolio-badge');
+      scoreEl.textContent = score;
+
+      if (score >= 80) {
+        scoreEl.className = 'text-3xl font-black text-emerald-400';
+        badgeEl.className = 'inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-400';
+        badgeEl.textContent = '機構級穩健防禦';
+      } else if (score >= 55) {
+        scoreEl.className = 'text-3xl font-black text-amber-400';
+        badgeEl.className = 'inline-block rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-400';
+        badgeEl.textContent = '中度風險・建議微調';
+      } else {
+        scoreEl.className = 'text-3xl font-black text-red-400';
+        badgeEl.className = 'inline-block rounded-full bg-red-500/20 px-2.5 py-0.5 text-xs font-bold text-red-400';
+        badgeEl.textContent = '高風險曝險・急需避險';
+      }
+
+      if (!advices.length) {
+        advices.push('• 您的配置完全符合巴菲特防禦與避險基金風控標準，可從容應對高利率波動。');
+      }
+      document.getElementById('portfolio-advice').innerHTML = advices.map(a => `<div>${a}</div>`).join('');
+    }
+
+    // -------------------- 5. 手機漢堡抽屜與桌面下拉選單 --------------------
+    function openMobileDrawer() {
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      const drawer = document.getElementById('mobile-drawer');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeMobileDrawer() {
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      const drawer = document.getElementById('mobile-drawer');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+
+    const desktopPdfBtn = document.getElementById('desktop-pdf-btn');
+    const desktopPdfMenu = document.getElementById('desktop-pdf-menu');
+    if (desktopPdfBtn) {
+      desktopPdfBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        desktopPdfMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('desktop-pdf-dropdown-wrap').contains(e.target)) {
+          desktopPdfMenu.classList.add('hidden');
+        }
+      });
+    }
+    function closeDesktopPdfMenu() {
+      if (desktopPdfMenu) desktopPdfMenu.classList.add('hidden');
+    }
+
+    // -------------------- 6. 全螢幕切換功能 (含 iframe 備援) --------------------
+    let isImmersiveFallback = false;
+
+    function updateFullscreenUI(active) {
+      document.querySelectorAll('.fs-icon-enter').forEach(el => el.classList.toggle('hidden', active));
+      document.querySelectorAll('.fs-icon-exit').forEach(el => el.classList.toggle('hidden', !active));
+      document.querySelectorAll('.fs-label').forEach(el => {
+        el.textContent = active ? '退出全螢幕' : '全螢幕';
+      });
+    }
+
+    async function toggleFullscreen() {
+      const doc = document;
+      const docEl = document.documentElement;
+      const fsElement = doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement;
+
+      if (fsElement) {
+        try {
+          if (doc.exitFullscreen) await doc.exitFullscreen();
+          else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+          else if (doc.msExitFullscreen) await doc.msExitFullscreen();
+          updateFullscreenUI(false);
+          showToast('已退出全螢幕模式');
+        } catch (err) {
+          toggleImmersiveFallback();
+        }
+        return;
+      }
+
+      if (isImmersiveFallback) {
+        toggleImmersiveFallback();
+        return;
+      }
+
+      try {
+        if (docEl.requestFullscreen) await docEl.requestFullscreen();
+        else if (docEl.webkitRequestFullscreen) await docEl.webkitRequestFullscreen();
+        else if (docEl.msRequestFullscreen) await docEl.msRequestFullscreen();
+        else throw new Error('Fullscreen API unavailable');
+        updateFullscreenUI(true);
+        showToast('已進入全螢幕模式');
+      } catch (err) {
+        // 受限 iframe 環境自動切換沉浸寬屏模式
+        toggleImmersiveFallback();
+      }
+    }
+
+    function toggleImmersiveFallback() {
+      isImmersiveFallback = !isImmersiveFallback;
+      document.body.classList.toggle('immersive-mode', isImmersiveFallback);
+      updateFullscreenUI(isImmersiveFallback);
+      showToast(isImmersiveFallback ? '已切換為無干擾沉浸寬屏模式' : '已恢復標準視窗模式');
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      updateFullscreenUI(!!document.fullscreenElement);
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      updateFullscreenUI(!!document.webkitFullscreenElement);
+    });
+
+    // -------------------- 7. 兩份 PDF 檔真實下載與線上預覽 --------------------
+    const reportMeta = {
+      report1: {
+        filename: '20261212 本周全球市場衝擊型財經新聞深入研究報告.pdf',
+        title: '20261212 本周全球市場衝擊型財經新聞深入研究報告',
+        sourceId: 'pdf-source-report1'
+      },
+      report2: {
+        filename: '20261212每日財經重點新聞研討.pdf',
+        title: '20261212每日財經重點新聞研討',
+        sourceId: 'pdf-source-report2'
+      }
+    };
+
+    async function downloadReportPDF(reportKey) {
+      const meta = reportMeta[reportKey];
+      if (!meta) return;
+      const sourceEl = document.getElementById(meta.sourceId);
+
+      showToast(`正在生成「${meta.filename}」...`, true);
+
+      try {
+        if (typeof html2pdf === 'undefined') {
+          throw new Error('html2pdf library not loaded');
+        }
+        const clone = sourceEl.cloneNode(true);
+        const opt = {
+          margin: [10, 10, 10, 10],
+          filename: meta.filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+        await html2pdf().set(opt).from(clone).save();
+        showToast(`已開始下載：${meta.filename}`, false);
+      } catch (err) {
+        // CDN 異常時的乾淨列印視窗備援
+        showToast('啟動瀏覽器列印存檔備援視窗...', false);
+        const printWin = window.open('', '_blank', 'width=850,height=900');
+        if (printWin) {
+          printWin.document.write(`
+            <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>${meta.title}</title>
+            <style>body{font-family:"Noto Sans TC",sans-serif;padding:24px;color:#111;line-height:1.6;}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px;}th,td{border:1px solid #ccc;padding:6px;text-align:left;}th{background:#f3f4f6;}</style>
+            </head><body>${sourceEl.innerHTML}</body></html>
+          `);
+          printWin.document.close();
+          printWin.focus();
+          setTimeout(() => printWin.print(), 400);
+        }
+      }
+    }
+
+    function openPreviewModal(reportKey) {
+      const meta = reportMeta[reportKey];
+      if (!meta) return;
+      const modal = document.getElementById('preview-modal');
+      document.getElementById('preview-modal-title').textContent = meta.title;
+      document.getElementById('preview-modal-body').innerHTML = `<div class="pdf-doc" style="padding:0;">${document.getElementById(meta.sourceId).innerHTML}</div>`;
+      const dlBtn = document.getElementById('preview-modal-download-btn');
+      dlBtn.onclick = () => downloadReportPDF(reportKey);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -------------------- 8. Toast 提示訊息 --------------------
+    let toastTimer = null;
+    function showToast(msg, loading = false) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      const spinner = document.getElementById('toast-spinner');
+      text.textContent = msg;
+      spinner.classList.toggle('hidden', !loading);
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      if (!loading) {
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+        }, 3200);
+      }
+    }
+
+    // -------------------- 初始化 --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMatrixTable();
+      selectShockTab(0);
+      initCharts();
+      updatePortfolio();
+    });
+  </script>
+  <!-- ==================== 語音導讀切換邏輯 ==================== -->
+  <script>
+    (function () {
+      const tracks = [
+        { name: '導讀一', files: [
+          '20261212_本周全球市場衝擊型財經新聞語音檔.wav',
+          '20261212 本周全球市場衝擊型財經新聞語音檔.wav',
+          '20261212本周全球市場衝擊型財經新聞語音檔.wav'
+        ] },
+        { name: '導讀二', files: [
+          '20261212每日財經重點新聞研討語音檔.wav',
+          '20261212_每日財經重點新聞研討語音檔.wav',
+          '20261212 每日財經重點新聞研討語音檔.wav'
+        ] }
+      ];
+      const player = document.getElementById('audio-guide-player');
+      const status = document.getElementById('audio-guide-status');
+      const buttons = document.querySelectorAll('.audio-guide-btn');
+      const picker = document.getElementById('audio-guide-picker');
+      let current = 0;
+      let attempt = 0;
+
+      function load(i) {
+        current = i;
+        attempt = 0;
+        player.src = tracks[i].files[0];
+      }
+
+      function play() {
+        player.play().catch(err => {
+          if (err.name === 'NotAllowedError') render('請再按一次播放');
+        });
+      }
+
+      load(0);
+
+      function render(message) {
+        const playing = !player.paused;
+        buttons.forEach((btn, i) => {
+          const selected = i === current;
+          btn.setAttribute('aria-pressed', String(selected && playing));
+          btn.classList.toggle('border-amber-500', selected);
+          btn.classList.toggle('bg-amber-500/15', selected);
+          btn.classList.toggle('border-slate-700', !selected);
+          btn.classList.toggle('bg-slate-800/80', !selected);
+          btn.querySelector('.audio-guide-icon').textContent = selected && playing ? '❚❚' : '▶';
+        });
+        status.textContent = message || (playing ? '正在播放：' : '已暫停：') + (message ? '' : tracks[current].name);
+      }
+
+      // 依序嘗試可能的檔名，全部失敗才顯示手動選檔
+      function handleError() {
+        attempt += 1;
+        if (attempt < tracks[current].files.length) {
+          player.src = tracks[current].files[attempt];
+          play();
+          return;
+        }
+        picker.classList.remove('hidden');
+        render('找不到' + tracks[current].name + '音檔：' + tracks[current].files[0]);
+      }
+
+      picker.querySelector('input').addEventListener('change', e => {
+        const chosen = e.target.files[0];
+        if (!chosen) return;
+        const url = URL.createObjectURL(chosen);
+        tracks[current].files = [url];
+        load(current);
+        picker.classList.add('hidden');
+        e.target.value = '';
+        play();
+      });
+
+      buttons.forEach(btn => btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.audio);
+        if (i !== current || player.error) {
+          picker.classList.add('hidden');
+          load(i);
+        } else if (!player.paused) {
+          player.pause();
+          return;
+        }
+        play();
+      }));
+
+      player.addEventListener('play', () => render());
+      player.addEventListener('pause', () => { if (!player.error) render(); });
+      player.addEventListener('ended', () => render(tracks[current].name + '播放完畢'));
+      player.addEventListener('error', handleError);
+    })();
+  </script>
+</body>
+</html>
